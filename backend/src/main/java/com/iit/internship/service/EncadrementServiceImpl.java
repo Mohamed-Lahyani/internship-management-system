@@ -5,9 +5,12 @@ import com.iit.internship.exception.RessourceIntrouvableException;
 import com.iit.internship.model.AffectationEncadrement;
 import com.iit.internship.model.Enseignant;
 import com.iit.internship.model.Stage;
+import com.iit.internship.model.StatutSuivi;
+import com.iit.internship.model.Suivi;
 import com.iit.internship.repository.AffectationEncadrementRepository;
 import com.iit.internship.repository.EnseignantRepository;
 import com.iit.internship.repository.StageRepository;
+import com.iit.internship.repository.SuiviRepository;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
@@ -23,15 +26,18 @@ public class EncadrementServiceImpl implements IEncadrementService {
     private final AffectationEncadrementRepository affectationRepository;
     private final StageRepository stageRepository;
     private final EnseignantRepository enseignantRepository;
+    private final SuiviRepository suiviRepository;
     private final Clock horloge;
 
     public EncadrementServiceImpl(AffectationEncadrementRepository affectationRepository,
                                   StageRepository stageRepository,
                                   EnseignantRepository enseignantRepository,
+                                  SuiviRepository suiviRepository,
                                   Clock horloge) {
         this.affectationRepository = affectationRepository;
         this.stageRepository = stageRepository;
         this.enseignantRepository = enseignantRepository;
+        this.suiviRepository = suiviRepository;
         this.horloge = horloge;
     }
 
@@ -78,6 +84,8 @@ public class EncadrementServiceImpl implements IEncadrementService {
         if (ancienne.getEnseignant().getId().equals(nouvelEnseignantId)) {
             throw new RegleMetierException("Cet enseignant encadre déjà ce stage.");
         }
+        suiviRepository.findByAffectationStageIdAndStatut(ancienne.getStage().getId(), StatutSuivi.PLANIFIE)
+                .forEach(Suivi::annuler);
         ancienne.cloturer(date);
         // Hibernate exécute les INSERT avant les UPDATE : sans ce flush, la nouvelle
         // affectation serait insérée avant la clôture et l'index unique la refuserait.

@@ -6,10 +6,13 @@ import com.iit.internship.model.Entreprise;
 import com.iit.internship.model.Etudiant;
 import com.iit.internship.model.Stage;
 import com.iit.internship.model.StatutStage;
+import com.iit.internship.model.StatutSuivi;
+import com.iit.internship.model.Suivi;
 import com.iit.internship.repository.AffectationEncadrementRepository;
 import com.iit.internship.repository.EntrepriseRepository;
 import com.iit.internship.repository.EtudiantRepository;
 import com.iit.internship.repository.StageRepository;
+import com.iit.internship.repository.SuiviRepository;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
@@ -31,17 +34,20 @@ public class StageServiceImpl implements IStageService {
     private final EtudiantRepository etudiantRepository;
     private final EntrepriseRepository entrepriseRepository;
     private final AffectationEncadrementRepository affectationRepository;
+    private final SuiviRepository suiviRepository;
     private final Clock horloge;
 
     public StageServiceImpl(StageRepository stageRepository,
                             EtudiantRepository etudiantRepository,
                             EntrepriseRepository entrepriseRepository,
                             AffectationEncadrementRepository affectationRepository,
+                            SuiviRepository suiviRepository,
                             Clock horloge) {
         this.stageRepository = stageRepository;
         this.etudiantRepository = etudiantRepository;
         this.entrepriseRepository = entrepriseRepository;
         this.affectationRepository = affectationRepository;
+        this.suiviRepository = suiviRepository;
         this.horloge = horloge;
     }
 
@@ -92,5 +98,6 @@ public class StageServiceImpl implements IStageService {
     @Override
     public void annuler(UUID id, String motif) {
         trouver(id).annuler(motif);
+        suiviRepository.findByAffectationStageIdAndStatut(id, StatutSuivi.PLANIFIE).forEach(Suivi::annuler);
     }
 }
