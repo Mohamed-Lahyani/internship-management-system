@@ -11,6 +11,8 @@ public interface AffectationEncadrementRepository extends JpaRepository<Affectat
 
     boolean existsByStageIdAndDateFinIsNull(UUID stageId);
 
+    boolean existsByStageIdAndEnseignantIdAndDateFinIsNull(UUID stageId, UUID enseignantId);
+
     @EntityGraph(attributePaths = "enseignant")
     Optional<AffectationEncadrement> findByStageIdAndDateFinIsNull(UUID stageId);
 
