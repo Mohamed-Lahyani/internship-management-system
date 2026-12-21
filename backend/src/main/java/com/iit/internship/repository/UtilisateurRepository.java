@@ -11,5 +11,7 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, UUID> 
 
     boolean existsByEmail(String email);
 
+    boolean existsByRolesNom(String nomRole);
+
     boolean existsByMatricule(String matricule);
 }
