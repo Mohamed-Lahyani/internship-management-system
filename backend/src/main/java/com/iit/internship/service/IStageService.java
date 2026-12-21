@@ -17,5 +17,7 @@ public interface IStageService {
 
     List<Stage> listerParEtudiant(UUID etudiantId);
 
+    void demarrer(UUID id);
+
     void annuler(UUID id, @NotBlank @Size(max = 300) String motif);
 }
