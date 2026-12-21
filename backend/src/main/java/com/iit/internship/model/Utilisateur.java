@@ -57,9 +57,13 @@ public abstract class Utilisateur {
         this.matricule = matricule;
         this.nom = nom;
         this.prenom = prenom;
-        this.email = email.trim().toLowerCase(Locale.ROOT);
+        this.email = normaliserEmail(email);
         this.motDePasseHash = motDePasseHash;
         this.roles.add(role);
+    }
+
+    public static String normaliserEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
     }
 
     public void modifierProfil(String nom, String prenom) {
