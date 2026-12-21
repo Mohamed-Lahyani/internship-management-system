@@ -2,6 +2,7 @@ package com.iit.internship.service;
 
 import com.iit.internship.exception.RegleMetierException;
 import com.iit.internship.exception.RessourceIntrouvableException;
+import com.iit.internship.model.Administrateur;
 import com.iit.internship.model.Enseignant;
 import com.iit.internship.model.Etudiant;
 import com.iit.internship.model.Role;
@@ -56,6 +57,14 @@ public class CompteServiceImpl implements ICompteService {
                 demande.matricule(), demande.nom(), demande.prenom(), demande.email(),
                 passwordEncoder.encode(demande.motDePasse()), trouverRole(Role.ENSEIGNANT),
                 demande.grade()));
+    }
+
+    @Override
+    public Administrateur creerAdministrateur(NouvelAdministrateur demande) {
+        verifierUnicite(demande.email(), demande.matricule());
+        return utilisateurRepository.save(new Administrateur(
+                demande.matricule(), demande.nom(), demande.prenom(), demande.email(),
+                passwordEncoder.encode(demande.motDePasse()), trouverRole(Role.ADMIN)));
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.iit.internship.service;
 
+import com.iit.internship.model.Administrateur;
 import com.iit.internship.model.Enseignant;
 import com.iit.internship.model.Etudiant;
 import jakarta.validation.Valid;
@@ -13,6 +14,8 @@ public interface ICompteService {
     Etudiant creerEtudiant(@Valid NouvelEtudiant demande);
 
     Enseignant creerEnseignant(@Valid NouvelEnseignant demande);
+
+    Administrateur creerAdministrateur(@Valid NouvelAdministrateur demande);
 
     List<Etudiant> listerEtudiants();
 
