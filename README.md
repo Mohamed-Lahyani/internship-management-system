@@ -62,19 +62,43 @@ Les fonctionnalités ci-dessus existent dans la couche service. Elles seront acc
 
 ## Architecture
 
-Le backend est un monolithe organisé en couches. Les pages Thymeleaf et l'API REST utiliseront les mêmes services, donc chaque règle métier n'est écrite qu'une fois.
+Le backend est un monolithe organisé en couches. Il a deux points d'entrée séparés, qui appellent la même couche service. Chaque règle métier n'est donc écrite qu'une fois.
 
 ```text
-Navigateur (pages Thymeleaf)      Angular (API REST)
-              \                      /
-               contrôleurs MVC et REST      (à venir)
-                          |
-                       service              règles métier, transactions
-                          |
-                      repository            accès aux données
-                          |
+       SSR (Farah)                      CSR (Emna)
+
+       Navigateur                       Angular 16
+           |                                |
+           | formulaires, pages HTML        | requêtes HTTP, JSON
+           v                                v
+   Contrôleurs MVC                  Contrôleurs REST
+   + vues Thymeleaf                 + DTO
+           |                                |
+           +---------------+----------------+
+                           |
+                           v
+                        service          règles métier, transactions
+                           |
+                           v
+                       repository        accès aux données
+                           |
+                           v
                      PostgreSQL 17
 ```
+
+Les contrôleurs MVC et les contrôleurs REST sont des classes différentes, dans des paquetages différents :
+
+| | Contrôleurs MVC (SSR) | Contrôleurs REST (CSR) |
+|---|---|---|
+| Annotation | `@Controller` | `@RestController` |
+| Réponse | Le nom d'une vue Thymeleaf, transformée en HTML par le serveur | Un DTO, converti en JSON |
+| Affichage | Fait par le serveur | Fait par Angular dans le navigateur |
+| Adresses | `/admin`, `/enseignant`, `/etudiant` | `/api/...` |
+| Paquetage prévu | `controller.mvc` | `controller.rest`, avec les DTO dans `dto` |
+| Responsable | Farah | Emna |
+| État | À venir | À venir |
+
+Paquetages déjà réalisés :
 
 | Paquetage (`com.iit.internship`) | Rôle |
 |---|---|
