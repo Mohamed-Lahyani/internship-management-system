@@ -58,7 +58,7 @@ Les fonctionnalités ci-dessus existent dans la couche service. Elles seront acc
 | Interface CSR | Angular 16 (à venir, nécessite Node.js 18) |
 | Tests | JUnit, Testcontainers |
 | Construction | Maven, avec le wrapper fourni (`mvnw.cmd`) |
-| Consultation de la base | pgAdmin 4 |
+| Consultation de la base | Adminer 6 |
 | Déploiement | Docker et Docker Compose |
 
 ## Architecture
@@ -122,7 +122,7 @@ Paquetages déjà réalisés :
 ```text
 internship-management-system/
 ├── backend/          application Spring Boot et son Dockerfile
-├── compose.yml       PostgreSQL, backend et pgAdmin
+├── compose.yml       PostgreSQL, backend et Adminer
 ├── .env.example      modèle de configuration
 └── README.md
 ```
@@ -161,17 +161,13 @@ notepad .env
 | `DB_PORT` | Port de PostgreSQL sur votre poste | `5433` |
 | `ADMIN_EMAIL` | Email du premier administrateur | `admin@iit.tn` |
 | `ADMIN_PASSWORD` | Son mot de passe, de 8 à 72 caractères | à changer |
-| `PGADMIN_EMAIL` | Email de connexion à pgAdmin | `admin@iit.tn` |
-| `PGADMIN_PASSWORD` | Son mot de passe, 6 caractères au minimum | à changer |
-| `PGADMIN_PORT` | Port de pgAdmin sur votre poste | `5050` |
+| `ADMINER_PORT` | Port d'Adminer sur votre poste (facultatif) | `8082` |
 
-Les trois variables `PGADMIN_*` sont facultatives. Sans elles, pgAdmin utilise `admin@iit.tn`, le mot de passe de la base et le port 5050.
-
-Changez les trois mots de passe **avant** le premier démarrage. Le fichier `.env` contient des secrets : il est ignoré par Git et ne doit jamais être commité.
+Changez les deux mots de passe **avant** le premier démarrage. Le fichier `.env` contient des secrets : il est ignoré par Git et ne doit jamais être commité.
 
 ### 3. Lancer l'application
 
-**Option A : tout avec Docker.** Une seule commande lance la base, le backend et pgAdmin.
+**Option A : tout avec Docker.** Une seule commande lance la base, le backend et Adminer.
 
 ```bat
 docker compose up -d
@@ -179,10 +175,10 @@ docker compose up -d
 
 L'image du backend est reconstruite à chaque lancement, donc vos modifications du code sont prises en compte. Le premier lancement prend quelques minutes.
 
-**Option B : la base et pgAdmin dans Docker, le backend avec Maven.** C'est le plus pratique pour développer.
+**Option B : la base et Adminer dans Docker, le backend avec Maven.** C'est le plus pratique pour développer.
 
 ```bat
-docker compose up -d --wait postgres pgadmin
+docker compose up -d --wait postgres adminer
 cd backend
 mvnw.cmd spring-boot:run
 ```
@@ -195,13 +191,13 @@ Les deux options utilisent le port 8080 : n'en lancez qu'une à la fois. Pour pa
 docker compose ps
 ```
 
-Les services doivent être `healthy`, ce qui peut prendre une minute.
+`ims-postgres` et `ims-backend` doivent être `healthy`, ce qui peut prendre une minute. `ims-adminer` doit être `Up`.
 
 | Adresse | Contenu |
 |---|---|
 | <http://localhost:8080/actuator/health> | État du backend, `UP` attendu |
 | <http://localhost:8080/login> | Connexion à l'application |
-| <http://localhost:5050> | pgAdmin |
+| <http://localhost:8082/?pgsql=postgres> | Adminer |
 
 ### 5. Arrêter
 
@@ -211,7 +207,7 @@ Avec l'option B, arrêtez d'abord le backend avec `Ctrl+C`. Puis, à la racine d
 docker compose down
 ```
 
-Les données de la base sont conservées dans le volume Docker `ims-pgdata`, et les réglages de pgAdmin dans `ims-pgadmin`.
+Les données sont conservées dans le volume Docker `ims-pgdata`.
 
 ## Connexion et rôles
 
@@ -244,11 +240,19 @@ Le schéma est créé par Flyway au démarrage, à partir des scripts de `backen
 
 Un script déjà fusionné ne doit plus être modifié. Pour changer le schéma, ajoutez un nouveau script avec le numéro suivant, par exemple `V7__ajouter_xxx.sql`.
 
-### Consulter la base avec pgAdmin
+### Consulter la base avec Adminer
 
-Ouvrez <http://localhost:5050> et connectez-vous avec `PGADMIN_EMAIL` et `PGADMIN_PASSWORD`. Le serveur « Gestion des stages » est déjà enregistré : ouvrez-le dans l'arbre de gauche, sans saisir le mot de passe de la base. Les tables sont dans `Databases`, `internship_db`, `Schemas`, `public`, `Tables`.
+Ouvrez <http://localhost:8082/?pgsql=postgres>, puis connectez-vous :
 
-pgAdmin sert à consulter les données. Pour changer le schéma, passez toujours par une migration Flyway.
+| Champ | Valeur |
+|---|---|
+| Système | PostgreSQL |
+| Serveur | `postgres`, le nom du service dans `compose.yml` |
+| Utilisateur | `DB_USER` |
+| Mot de passe | `DB_PASSWORD` |
+| Base de données | `DB_NAME` |
+
+Adminer sert à consulter les données. Pour changer le schéma, passez toujours par une migration Flyway.
 
 Avec un autre outil installé sur votre poste : hôte `localhost`, port `5433`, puis les valeurs `DB_NAME`, `DB_USER` et `DB_PASSWORD` de votre `.env`.
 
@@ -277,8 +281,8 @@ La dernière commande utilise [GitHub CLI](https://cli.github.com/). Vous pouvez
 |---|---|
 | `failed to connect to the docker API` | Démarrez Docker Desktop et attendez que le moteur soit prêt. |
 | Le port 5433 est déjà utilisé | Changez `DB_PORT` dans `.env`, puis relancez. |
-| Le port 5050 est déjà utilisé | Ajoutez `PGADMIN_PORT=5051` dans `.env`, puis relancez. |
+| Le port 8082 est déjà utilisé | Ajoutez `ADMINER_PORT=8083` dans `.env`, puis relancez. |
 | Le port 8080 est déjà utilisé | Arrêtez l'autre programme, ou l'autre option de lancement. |
 | Maven n'utilise pas Java 21 | Vérifiez avec `mvnw.cmd -v`, puis corrigez `JAVA_HOME`. |
 | Mot de passe de la base refusé après une modification de `.env` | PostgreSQL garde le mot de passe du premier démarrage. Remettez l'ancien, ou recréez la base avec `docker compose down -v`. **Cette commande efface toutes les données.** |
-| pgAdmin refuse un mot de passe modifié dans `.env` | pgAdmin garde aussi celui du premier démarrage. Recréez seulement pgAdmin, sans toucher à la base : `docker compose rm -s -f -v pgadmin`, `docker volume rm internship-management-system_ims-pgadmin`, puis `docker compose up -d`. |
+| Un conteneur `ims-pgadmin` reste d'une ancienne version | Lancez une fois `docker compose up -d --remove-orphans`. |
