@@ -154,6 +154,7 @@ th, td { padding:10px; text-align:left; border-bottom:1px solid var(--sable); }
 .table-etudiants .ligne { align-items:center; gap:7px; }
 .table-etudiants .ligne input { width:110px; min-width:90px; padding:9px 10px; border-color:#e5d2c6; border-radius:8px; }
 .table-etudiants .bouton-compact { min-height:38px; padding:8px 12px; border-radius:9px; font-size:.82rem; white-space:nowrap; }
+.table-etudiants .actions-entreprise { display:flex; align-items:center; gap:8px; }
 .table-etudiants .form-etat { margin:0; }
 .table-etudiants .bouton-etat-actif { border-color:#d7b6a5; background:transparent; color:#765b4d; }
 .table-etudiants .bouton-etat-inactif { background:#a42b4b; }
