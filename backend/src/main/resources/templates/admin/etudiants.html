@@ -7,10 +7,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<header class="barre">
-    <span class="logo">Stage<b>Hub</b></span>
-    <form th:action="@{/logout}" method="post"><button class="bouton contour">Déconnexion</button></form>
-</header>
+<header th:replace="~{fragments/navbar :: navbar('etudiants')}"></header>
+
 <main class="page page-admin">
     <header class="entete-page">
         <div>
