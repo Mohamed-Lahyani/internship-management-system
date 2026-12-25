@@ -160,6 +160,67 @@ th, td { padding:10px; text-align:left; border-bottom:1px solid var(--sable); }
 .table-etudiants .bouton-etat-inactif { background:#a42b4b; }
 .table-etudiants .tableau-vide { padding:36px 16px; color:#745d51; text-align:center; }
 
+.entete-enseignant { align-items:center; }
+.compteur-stages { display:grid; min-width:126px; min-height:126px; place-content:center; text-align:center; border:1px solid #efcfc1; border-radius:50%; background:#fffaf6; box-shadow:0 10px 26px #68432b10; }
+.compteur-stages strong { color:var(--accent); font-size:2.2rem; line-height:1; }
+.compteur-stages span { margin-top:7px; color:#745d51; font-size:.78rem; }
+.table-enseignant { min-width:760px; }
+.table-enseignant td:first-child { display:flex; align-items:center; gap:10px; }
+.avatar-etudiant { display:grid; flex:0 0 38px; width:38px; height:38px; place-items:center; border-radius:50%; background:var(--rose); color:var(--accent); font-size:.78rem; font-weight:800; text-transform:uppercase; }
+.nom-etudiant { font-weight:700; }
+.badge-statut { display:inline-flex; align-items:center; width:max-content; min-height:28px; padding:5px 10px; border-radius:20px; background:#f1e5dc; color:#765b4d; font-size:.76rem; font-weight:750; text-transform:none; }
+.badge-statut-en-cours { background:#dceee6; color:#287052; }
+.badge-statut-termine { background:#e8e2f4; color:#67558d; }
+.badge-statut-annule { background:#f6dce2; color:#9a3151; }
+.badge-statut-planifie { background:#f6e9d2; color:#86652e; }
+.bouton-compact { min-height:38px; padding:8px 12px; border-radius:9px; font-size:.82rem; white-space:nowrap; }
+.bouton-suivi { border-radius:22px; }
+
+.retour-page { display:inline-flex; align-items:center; gap:8px; margin-bottom:18px; color:#745d51; font-size:.9rem; font-weight:650; text-decoration:none; }
+.retour-page:hover { color:var(--accent); }
+.entete-stage-enseignant { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:24px; padding:24px 28px; border:1px solid #efded2; border-radius:20px; background:linear-gradient(135deg, #fffaf6, #f8e7dd); }
+.entete-stage-enseignant h1 { margin:0; font-size:clamp(1.7rem, 4vw, 2.5rem); letter-spacing:-.035em; }
+.description-page strong { color:#563a30; }
+.description-page span { margin-left:4px; }
+.bloc-enseignant { margin-top:20px; padding:24px; border:1px solid #efded2; border-radius:18px; background:#fffaf6; box-shadow:0 8px 24px #68432b08; }
+.entete-section { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.entete-section h2 { margin:0; font-size:1.22rem; }
+.compteur-section { display:grid; min-width:34px; height:34px; place-items:center; border-radius:50%; background:var(--rose); color:var(--accent); font-size:.78rem; font-weight:800; }
+.formulaire-reunion { display:grid; grid-template-columns:minmax(180px, 1fr) minmax(150px, .7fr) minmax(220px, 1.5fr) auto; align-items:end; gap:14px; }
+.formulaire-reunion label { display:grid; gap:7px; color:#65483b; font-size:.82rem; font-weight:700; }
+.formulaire-reunion input, .formulaire-reunion select { width:100%; max-width:none; min-height:46px; }
+.liste-reunions, .liste-observations, .liste-progressions { display:grid; gap:14px; }
+.carte-suivi { padding:18px; border:1px solid #f0ded2; border-radius:14px; background:#fffdfb; }
+.entete-carte-suivi { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.entete-carte-suivi div { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.entete-carte-suivi time { color:#563a30; font-weight:750; }
+.entete-carte-suivi div span { color:#80695e; font-size:.82rem; }
+.texte-suivi { margin:12px 0 8px; color:#563a30; font-weight:650; }
+.compte-rendu { margin:10px 0 0; padding:10px 12px; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; background:#faf0ea; color:#745d51; line-height:1.55; }
+.ligne-formulaire { display:grid; grid-template-columns:minmax(150px, .55fr) minmax(220px, 1fr) auto; align-items:center; gap:8px; margin-top:12px; }
+.ligne-formulaire select, .ligne-formulaire input { width:100%; max-width:none; min-height:46px; }
+.ligne-formulaire .bouton, .actions-progression .bouton { min-height:46px; }
+.bouton-secondaire-danger { border-color:#d7b6a5; background:transparent; color:#8c163d; }
+.bouton-secondaire-danger:hover { box-shadow:none; background:#fff0f3; }
+.observation { display:grid; grid-template-columns:150px 1fr; align-items:start; gap:14px; padding:14px 16px; border:1px solid #f0ded2; border-radius:12px; background:#fffdfb; }
+.observation-type { width:max-content; padding:6px 9px; border-radius:8px; background:#f7e9df; color:var(--accent); font-size:.75rem; font-weight:800; text-transform:uppercase; }
+.observation p { margin:0; line-height:1.55; }
+.etat-vide { margin:0; padding:20px; border:1px dashed #dfc8b9; border-radius:12px; color:#80695e; text-align:center; }
+.carte-progression { padding:18px; border:1px solid #f0ded2; border-radius:14px; background:#fffdfb; }
+.entete-progresssion { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+.entete-progresssion h3 { margin:0 0 5px; font-size:1.05rem; }
+.entete-progresssion p { margin:0; color:#745d51; line-height:1.5; }
+.progression-meta { display:grid; justify-items:end; gap:4px; flex:0 0 auto; }
+.progression-meta strong { color:var(--accent); font-size:1.15rem; }
+.progression-meta span { color:#80695e; font-size:.75rem; text-align:right; }
+.barre-progression { height:8px; margin-top:14px; overflow:hidden; border-radius:10px; background:#f1dfd1; }
+.barre-progression span { display:block; height:100%; border-radius:10px; background:var(--accent); }
+.commentaire-progression { margin:12px 0 0; padding:10px 12px; border-radius:8px; background:#faf0ea; color:#745d51; }
+.liste-livrables p { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:10px 0 0; padding:10px 12px; border:1px solid #f0ded2; border-radius:8px; }
+.liste-livrables a { color:var(--accent); font-weight:700; text-decoration:none; }
+.actions-progression { display:grid; grid-template-columns:minmax(220px, 1fr) auto auto; gap:8px; margin-top:12px; }
+.actions-progression input { width:100%; }
+
 select, textarea { width:100%; max-width:420px; padding:11px; border:1px solid #dfc8b9; border-radius:10px; background:#fffdfb; font:inherit; }
 textarea { min-height:90px; resize:vertical; }
 
@@ -196,6 +257,18 @@ textarea { min-height:90px; resize:vertical; }
     .connexion > section { width:100%; max-width:540px; margin:0 auto; }
     .connexion-illustration { max-height:220px; margin-top:16px; }
     .formulaire { justify-self:center; }
+    .entete-stage-enseignant { align-items:flex-start; }
+    .formulaire-reunion { grid-template-columns:1fr 1fr; }
+    .formulaire-reunion .champ-large { grid-column:1 / -1; }
+    .formulaire-reunion .bouton { justify-self:start; }
+    .ligne-formulaire { grid-template-columns:1fr 1fr; }
+    .ligne-formulaire .bouton { justify-self:start; }
+    .observation { grid-template-columns:1fr; }
+    .entete-progresssion { flex-direction:column; }
+    .progression-meta { justify-items:start; }
+    .progression-meta span { text-align:left; }
+    .actions-progression { grid-template-columns:1fr 1fr; }
+    .actions-progression input { grid-column:1 / -1; }
 }
 
 @media (max-width: 640px) {
@@ -211,6 +284,21 @@ textarea { min-height:90px; resize:vertical; }
     .graphes { grid-template-columns:1fr; }
     .graphe-carte { padding:18px; }
     .conteneur-graphe { height:260px; }
+    .entete-enseignant { flex-direction:row; }
+    .compteur-stages { min-width:92px; min-height:92px; }
+    .compteur-stages strong { font-size:1.7rem; }
+    .compteur-stages span { max-width:74px; }
+    .entete-stage-enseignant { flex-direction:column; }
+    .bloc-enseignant { padding:18px; }
+    .formulaire-reunion { grid-template-columns:1fr; }
+    .formulaire-reunion .champ-large { grid-column:auto; }
+    .formulaire-reunion .bouton { width:100%; }
+    .ligne-formulaire { grid-template-columns:1fr; }
+    .ligne-formulaire .bouton { width:100%; }
+    .actions-progression { grid-template-columns:1fr; }
+    .actions-progression input { grid-column:auto; }
+    .actions-progression .bouton { width:100%; }
+    .liste-livrables p { align-items:flex-start; flex-direction:column; }
 }
 
 @media (max-width: 800px) {

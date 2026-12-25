@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>StageHub - Suivi du stage</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: enseignant}"></header>
+<main class="page page-admin">
+    <a class="retour-page" th:href="@{/enseignant/stages}"><span aria-hidden="true">←</span> Mes étudiants</a>
+
+    <header class="entete-stage-enseignant">
+        <div>
+            <p class="sur-titre">Suivi du stage</p>
+            <h1 th:text="${stage.sujet}"></h1>
+            <p class="description-page">
+                <strong th:text="|${stage.etudiant.nom} ${stage.etudiant.prenom}|"></strong>
+                <span aria-hidden="true">•</span>
+                <span th:text="${stage.statut}"></span>
+            </p>
+        </div>
+        <span class="badge-statut"
+              th:classappend="${#strings.equals(stage.statut.name(), 'EN_COURS')} ? ' badge-statut-en-cours' :
+                              (${#strings.equals(stage.statut.name(), 'TERMINE')} ? ' badge-statut-termine' :
+                              (${#strings.equals(stage.statut.name(), 'ANNULE')} ? ' badge-statut-annule' : ' badge-statut-planifie'))"
+              th:text="${stage.statut}"></span>
+    </header>
+    <p class="message" th:if="${erreur}" th:text="${erreur}"></p>
+
+    <section class="bloc-enseignant" aria-labelledby="titre-reunion">
+        <div class="entete-section">
+            <div>
+                <p class="sur-titre">Accompagnement</p>
+                <h2 id="titre-reunion">Planifier une réunion</h2>
+            </div>
+        </div>
+        <form class="formulaire-reunion" th:action="@{/enseignant/stages/{s}/reunions(s=${stage.id})}" method="post">
+            <label>
+                <span>Date et heure</span>
+                <input type="datetime-local" name="dateHeure" required>
+            </label>
+            <label>
+                <span>Mode</span>
+                <select name="mode"><option th:each="m : ${modes}" th:value="${m}" th:text="${m}"></option></select>
+            </label>
+            <label class="champ-large">
+                <span>Ordre du jour</span>
+                <input name="ordreDuJour" placeholder="Ex. Revue du travail réalisé" maxlength="500" required>
+            </label>
+            <button class="bouton" type="submit">Planifier</button>
+        </form>
+    </section>
+
+    <section class="bloc-enseignant" aria-labelledby="titre-reunions">
+        <div class="entete-section">
+            <div>
+                <p class="sur-titre">Historique</p>
+                <h2 id="titre-reunions">Réunions</h2>
+            </div>
+            <span class="compteur-section" th:text="${#lists.size(reunions)}"></span>
+        </div>
+        <p class="etat-vide" th:if="${#lists.isEmpty(reunions)}">Aucune réunion planifiée.</p>
+        <div class="liste-reunions">
+            <article class="carte-suivi" th:each="r : ${reunions}">
+                <header class="entete-carte-suivi">
+                    <div>
+                        <time th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}"></time>
+                        <span th:text="${r.mode}"></span>
+                    </div>
+                    <span class="badge-statut" th:text="${r.statut}"></span>
+                </header>
+                <p class="texte-suivi" th:text="${r.ordreDuJour}"></p>
+                <p class="compte-rendu" th:if="${r.compteRendu}" th:text="${r.compteRendu}"></p>
+
+                <th:block th:if="${r.statut.name() == 'PLANIFIE'}">
+                    <form class="ligne-formulaire" th:action="@{/enseignant/stages/{s}/reunions/{id}/realiser(s=${stage.id},id=${r.id})}" method="post">
+                        <input name="compteRendu" placeholder="Compte rendu de la réunion" maxlength="4000" required>
+                        <button class="bouton" type="submit">Marquer réalisée</button>
+                    </form>
+                    <form th:action="@{/enseignant/stages/{s}/reunions/{id}/annuler(s=${stage.id},id=${r.id})}" method="post">
+                        <button class="bouton bouton-secondaire-danger" type="submit">Annuler la réunion</button>
+                    </form>
+                </th:block>
+
+                <form class="ligne-formulaire" th:if="${r.statut.name() != 'ANNULE'}"
+                      th:action="@{/enseignant/stages/{s}/reunions/{id}/observations(s=${stage.id},id=${r.id})}" method="post">
+                    <select name="type"><option th:each="t : ${types}" th:value="${t}" th:text="${t}"></option></select>
+                    <input name="contenu" placeholder="Ajouter une observation" maxlength="2000" required>
+                    <button class="bouton" type="submit">Ajouter</button>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <section class="bloc-enseignant" aria-labelledby="titre-observations">
+        <div class="entete-section">
+            <div>
+                <p class="sur-titre">Commentaires</p>
+                <h2 id="titre-observations">Observations et recommandations</h2>
+            </div>
+            <span class="compteur-section" th:text="${#lists.size(observations)}"></span>
+        </div>
+        <p class="etat-vide" th:if="${#lists.isEmpty(observations)}">Aucune observation enregistrée.</p>
+        <div class="liste-observations">
+            <article class="observation" th:each="o : ${observations}">
+                <span class="observation-type" th:text="${o.type}"></span>
+                <p th:text="${o.contenu}"></p>
+            </article>
+        </div>
+    </section>
+
+    <section class="bloc-enseignant" aria-labelledby="titre-progression">
+        <div class="entete-section">
+            <div>
+                <p class="sur-titre">Avancement</p>
+                <h2 id="titre-progression">Étapes de progression</h2>
+            </div>
+            <span class="compteur-section" th:text="${#lists.size(progressions)}"></span>
+        </div>
+        <p class="etat-vide" th:if="${#lists.isEmpty(progressions)}">Aucune étape déclarée.</p>
+        <div class="liste-progressions">
+            <article class="carte-progression" th:each="p : ${progressions}">
+                <header class="entete-progresssion">
+                    <div>
+                        <h3 th:text="${p.etape}"></h3>
+                        <p th:text="${p.description}"></p>
+                    </div>
+                    <div class="progression-meta">
+                        <strong th:text="|${p.pourcentage} %|"></strong>
+                        <span th:text="${p.statut}"></span>
+                    </div>
+                </header>
+                <div class="barre-progression" role="progressbar" th:attr="aria-valuenow=${p.pourcentage}" aria-valuemin="0" aria-valuemax="100">
+                    <span th:style="|width: ${p.pourcentage}%|"></span>
+                </div>
+                <p class="commentaire-progression" th:if="${p.commentaire}" th:text="${p.commentaire}"></p>
+                <div class="liste-livrables" th:each="l : ${livrables}">
+                    <p th:if="${l.progression.id == p.id}">
+                        <span th:text="${l.nom}"></span>
+                        <a th:if="${#strings.startsWith(l.url, 'https://') or #strings.startsWith(l.url, 'http://')}"
+                           th:href="${l.url}" target="_blank" rel="noopener">Ouvrir</a>
+                    </p>
+                </div>
+                <form class="actions-progression" th:if="${p.estEnAttente()}" method="post">
+                    <input name="commentaire" placeholder="Commentaire (motif si refus)" maxlength="1000">
+                    <button class="bouton" type="submit" th:formaction="@{/enseignant/stages/{s}/progressions/{id}/valider(s=${stage.id},id=${p.id})}">Valider</button>
+                    <button class="bouton bouton-secondaire-danger" type="submit" th:formaction="@{/enseignant/stages/{s}/progressions/{id}/refuser(s=${stage.id},id=${p.id})}">Refuser</button>
+                </form>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

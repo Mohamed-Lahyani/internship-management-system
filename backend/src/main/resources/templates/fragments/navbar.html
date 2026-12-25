@@ -19,5 +19,9 @@
         <button class="bouton contour" type="submit">Déconnexion</button>
     </form>
 </header>
+<header class="barre" th:fragment="enseignant">
+    <span class="logo">Stage<b>Hub</b></span>
+    <form th:action="@{/logout}" method="post"><button class="bouton contour">Déconnexion</button></form>
+</header>
 </body>
 </html>
