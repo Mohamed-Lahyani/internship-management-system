@@ -47,6 +47,7 @@ public class SecurityConfig {
         return http
                 .authorizeHttpRequests(acces -> acces
                         .requestMatchers("/actuator/health", "/css/**", "/js/**", "/images/**").permitAll()
+                        .requestMatchers("/", "/actuator/health", "/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/enseignant/**").hasRole("ENSEIGNANT")
                         .requestMatchers("/etudiant/**").hasRole("ETUDIANT")
