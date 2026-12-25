@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Ajouter un étudiant</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page page-admin">
+    <header class="entete-page">
+        <div>
+            <p class="sur-titre">Administration</p>
+            <h1>Ajouter un étudiant</h1>
+            <p class="description-page">Renseignez les informations personnelles et le parcours de l’étudiant.</p>
+        </div>
+        <a class="lien-retour" th:href="@{/admin/etudiants}">← Retour à la liste</a>
+    </header>
+
+    <form class="carte formulaire-etudiant" th:action="@{/admin/etudiants/ajouter}" th:object="${etudiantForm}" method="post">
+        <div class="erreurs-formulaire" role="alert" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+
+        <section class="groupe-champs" aria-labelledby="titre-identite">
+            <h2 id="titre-identite">Identité</h2>
+            <div class="champ-form">
+                <label for="matricule">Matricule</label>
+                <input id="matricule" th:field="*{matricule}" maxlength="20" autocomplete="off" required>
+                <small class="erreur-champ" th:if="${#fields.hasErrors('matricule')}" th:errors="*{matricule}"></small>
+            </div>
+            <div class="champ-form">
+                <label for="nom">Nom</label>
+                <input id="nom" th:field="*{nom}" maxlength="50" autocomplete="family-name" required>
+                <small class="erreur-champ" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></small>
+            </div>
+            <div class="champ-form">
+                <label for="prenom">Prénom</label>
+                <input id="prenom" th:field="*{prenom}" maxlength="50" autocomplete="given-name" required>
+                <small class="erreur-champ" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></small>
+            </div>
+            <div class="champ-form">
+                <label for="email">Adresse e-mail</label>
+                <input id="email" th:field="*{email}" type="email" maxlength="120" autocomplete="email" required>
+                <small class="erreur-champ" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+            </div>
+        </section>
+
+        <section class="groupe-champs" aria-labelledby="titre-parcours">
+            <h2 id="titre-parcours">Parcours académique</h2>
+            <div class="champ-form">
+                <label for="niveau">Niveau d’études</label>
+                <input id="niveau" th:field="*{niveau}" maxlength="30" required>
+                <small class="erreur-champ" th:if="${#fields.hasErrors('niveau')}" th:errors="*{niveau}"></small>
+            </div>
+            <div class="champ-form">
+                <label for="specialite">Spécialité</label>
+                <input id="specialite" th:field="*{specialite}" maxlength="80" required>
+                <small class="erreur-champ" th:if="${#fields.hasErrors('specialite')}" th:errors="*{specialite}"></small>
+            </div>
+        </section>
+
+        <section class="groupe-champs" aria-labelledby="titre-acces">
+            <h2 id="titre-acces">Accès au compte</h2>
+            <div class="champ-form">
+                <label for="motDePasse">Mot de passe provisoire</label>
+                <input id="motDePasse" th:field="*{motDePasse}" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                <small class="aide-champ">8 caractères minimum.</small>
+                <small class="erreur-champ" th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}"></small>
+            </div>
+        </section>
+
+        <footer class="actions-formulaire">
+            <a class="lien-retour" th:href="@{/admin/etudiants}">Annuler</a>
+            <button class="bouton" type="submit">Enregistrer l’étudiant</button>
+        </footer>
+    </form>
+</main>
+</body>
+</html>

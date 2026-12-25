@@ -103,21 +103,75 @@ body {
 .formulaire { display:flex; flex-direction:column; gap:10px; width:100%; max-width:430px; justify-self:center; }
 .formulaire h2 { margin:0 0 8px; text-align:center; }
 .formulaire input { padding:13px; border:1px solid #d7b6a5; border-radius:10px; background:#fff; font:inherit; }
-.champ-mot-de-passe { display:flex; align-items:center; border:1px solid #d7b6a5; border-radius:10px; background:#fff; }
-.formulaire .champ-mot-de-passe input { flex:1; min-width:0; border:0; background:transparent; }
-.champ-mot-de-passe:focus-within { outline:2px solid #bd174f55; border-color:var(--accent); }
+.champ-mot-de-passe { display:flex; align-items:center; min-height:48px; border:1px solid #d7b6a5; border-radius:10px; background:#fff; transition:border-color .2s ease, box-shadow .2s ease; }
+.formulaire .champ-mot-de-passe input { flex:1; min-width:0; padding:12px 13px; border:0; border-radius:inherit; outline:none; box-shadow:none; background:transparent; }
+.champ-mot-de-passe:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px #bd174f2b; }
 .visibilite-mot-de-passe { display:grid; flex:0 0 44px; width:44px; height:44px; place-items:center; padding:0; border:0; border-radius:8px; background:transparent; color:#745d51; cursor:pointer; }
 .visibilite-mot-de-passe:hover { color:var(--accent); }
 .visibilite-mot-de-passe:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
 .visibilite-mot-de-passe svg { width:20px; height:20px; }
-.formulaire button { margin-top:12px; font:inherit; cursor:pointer; }
+.formulaire > button { margin-top:12px; font:inherit; cursor:pointer; }
 .message { margin:0; padding:10px; border-radius:10px; background:var(--rose); }
+
+
+.page { padding:24px 6%; }
+.grille { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:28px; }
+.grille .message { grid-column:1 / -1; }
+input { padding:10px; border:1px solid #d7b6a5; border-radius:10px; font:inherit; }
+button.bouton { font:inherit; cursor:pointer; }
+.defilement { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:#fffaf6; }
+th, td { padding:10px; text-align:left; border-bottom:1px solid var(--sable); }
+.ligne { display:flex; gap:6px; }
+
+.page-admin { width:min(1240px, 100%); margin:0 auto; padding:42px 6% 64px; }
+.entete-page { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:24px; }
+.sur-titre { margin:0 0 7px; color:var(--accent); font-size:.78rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+.entete-page h1 { margin:0; font-size:clamp(1.9rem, 4vw, 2.7rem); letter-spacing:-.035em; }
+.description-page { margin:8px 0 0; color:#745d51; line-height:1.55; }
+.entete-page > .bouton { flex:0 0 auto; }
+.lien-retour { color:var(--accent); font-weight:650; text-decoration:none; }
+.lien-retour:hover { text-decoration:underline; }
+.formulaire-etudiant { display:grid; gap:24px; padding:clamp(20px, 4vw, 34px); }
+.erreurs-formulaire { padding:12px 14px; border:1px solid #efb6c5; border-radius:10px; background:#fff0f3; color:#8c163d; }
+.groupe-champs { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 20px; padding:0; border:0; }
+.groupe-champs h2 { grid-column:1 / -1; margin:0; padding-bottom:10px; border-bottom:1px solid #f0ded2; font-size:1.1rem; }
+.champ-form { display:grid; align-content:start; gap:7px; }
+.champ-form label { font-size:.9rem; font-weight:650; }
+.champ-form input { width:100%; min-height:46px; padding:11px 13px; border-color:#dfc8b9; border-radius:10px; background:#fffdfb; }
+.champ-form input:focus-visible { outline:2px solid #bd174f55; border-color:var(--accent); }
+.aide-champ { color:#80695e; font-size:.82rem; }
+.erreur-champ { color:#a31942; font-size:.82rem; }
+.actions-formulaire { display:flex; align-items:center; justify-content:flex-end; gap:20px; padding-top:18px; border-top:1px solid #f0ded2; }
+.cadre-tableau { overflow:hidden; border:1px solid #f0ded2; border-radius:16px; background:#fffaf6; box-shadow:0 8px 24px #68432b0a; }
+.table-etudiants { min-width:880px; border-collapse:collapse; }
+.table-etudiants th, .table-etudiants td { padding:15px 16px; border-bottom:1px solid #f0e3da; vertical-align:middle; }
+.table-etudiants thead th { background:#f7e9df; color:#65483b; font-size:.8rem; font-weight:750; letter-spacing:.035em; white-space:nowrap; }
+.table-etudiants tbody tr:last-child td { border-bottom:0; }
+.table-etudiants tbody tr:not(:last-child):hover { background:#fffdfb; }
+.table-etudiants .matricule-etudiant { color:var(--accent); font-weight:700; white-space:nowrap; }
+.table-etudiants .ligne { align-items:center; gap:7px; }
+.table-etudiants .ligne input { width:110px; min-width:90px; padding:9px 10px; border-color:#e5d2c6; border-radius:8px; }
+.table-etudiants .bouton-compact { min-height:38px; padding:8px 12px; border-radius:9px; font-size:.82rem; white-space:nowrap; }
+.table-etudiants .form-etat { margin:0; }
+.table-etudiants .bouton-etat-actif { border-color:#d7b6a5; background:transparent; color:#765b4d; }
+.table-etudiants .bouton-etat-inactif { background:#a42b4b; }
+.table-etudiants .tableau-vide { padding:36px 16px; color:#745d51; text-align:center; }
 
 @media (max-width: 760px) {
     .connexion { grid-template-columns:1fr; gap:28px; padding:36px 7%; }
     .connexion > section { width:100%; max-width:540px; margin:0 auto; }
     .connexion-illustration { max-height:220px; margin-top:16px; }
     .formulaire { justify-self:center; }
+}
+
+@media (max-width: 640px) {
+    .page-admin { padding:30px 5% 48px; }
+    .entete-page { align-items:flex-start; flex-direction:column; gap:16px; }
+    .entete-page > .bouton { align-self:stretch; }
+    .groupe-champs { grid-template-columns:1fr; }
+    .actions-formulaire { justify-content:space-between; gap:12px; }
+    .actions-formulaire .bouton { padding-inline:16px; }
 }
 
 @media (max-width: 800px) {

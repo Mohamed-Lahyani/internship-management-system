@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Étudiants</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="barre">
+    <span class="logo">Stage<b>Hub</b></span>
+    <form th:action="@{/logout}" method="post"><button class="bouton contour">Déconnexion</button></form>
+</header>
+<main class="page page-admin">
+    <header class="entete-page">
+        <div>
+            <p class="sur-titre">Administration</p>
+            <h1>Étudiants</h1>
+            <p class="description-page">Consultez les dossiers et gérez les profils étudiants.</p>
+        </div>
+        <a class="bouton" th:href="@{/admin/etudiants/ajouter}"><span aria-hidden="true">+</span> Ajouter un étudiant</a>
+    </header>
+
+    <div class="cadre-tableau">
+        <div class="defilement">
+            <table class="table-etudiants">
+                <thead>
+                    <tr>
+                        <th scope="col">Matricule</th>
+                        <th scope="col">Adresse e-mail</th>
+                        <th scope="col">Parcours</th>
+                        <th scope="col">Nom et prénom</th>
+                        <th scope="col">État du compte</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="e : ${etudiants}">
+                        <td class="matricule-etudiant" th:text="${e.matricule}"></td>
+                        <td th:text="${e.email}"></td>
+                        <td th:text="|${e.niveau} - ${e.specialite}|"></td>
+                        <td>
+                            <form class="ligne" th:action="@{/admin/etudiants/{id}/profil(id=${e.id})}" method="post">
+                                <input name="nom" th:value="${e.nom}" maxlength="50" aria-label="Nom de l’étudiant" required>
+                                <input name="prenom" th:value="${e.prenom}" maxlength="50" aria-label="Prénom de l’étudiant" required>
+                                <button class="bouton bouton-compact" type="submit">Modifier</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form class="form-etat" th:action="@{/admin/etudiants/{id}/etat(id=${e.id})}" method="post">
+                                <input type="hidden" name="actif" th:value="${!e.actif}">
+                                <button class="bouton bouton-compact" type="submit" th:classappend="${e.actif} ? ' bouton-etat-actif' : ' bouton-etat-inactif'" th:text="${e.actif} ? 'Désactiver' : 'Réactiver'"></button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(etudiants)}">
+                        <td class="tableau-vide" colspan="5">Aucun étudiant n’est enregistré pour le moment.</td>
+                    </tr>
+                </tbody>
+        </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
