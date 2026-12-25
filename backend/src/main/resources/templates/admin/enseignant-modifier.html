@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Modifier un enseignant</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: navbar('enseignants')}"></header>
+<main class="page page-admin">
+    <h1>Modifier un enseignant</h1>
+    <p class="description-page" th:text="|${enseignant.matricule} - ${enseignant.email} - ${enseignant.grade}|"></p>
+    <form class="carte formulaire-etudiant" th:action="@{/admin/enseignants/{id}/modifier(id=${enseignant.id})}" th:object="${profilForm}" method="post">
+        <section class="groupe-champs">
+            <label class="champ-form">Nom <input th:field="*{nom}" required><small class="erreur-champ" th:errors="*{nom}"></small></label>
+            <label class="champ-form">Prénom <input th:field="*{prenom}" required><small class="erreur-champ" th:errors="*{prenom}"></small></label>
+        </section>
+        <footer class="actions-formulaire">
+            <a class="lien-retour" th:href="@{/admin/enseignants}">Annuler</a>
+            <button class="bouton">Enregistrer</button>
+        </footer>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Connexion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="connexion">
+        <section>
+            <a class="logo" th:href="@{/}">Stage<b>Hub</b></a>
+            <h1>Connectez-vous <b>à votre espace</b></h1>
+            <p>Suivez facilement les stages et leurs étapes.</p>
+            <img class="connexion-illustration" th:src="@{/images/connexion-stages.svg}" alt="Illustration d'un diplôme et d'une toque de diplômé">
+        </section>
+
+        <form class="carte formulaire" th:action="@{/login}" method="post">
+            <h2>Bon retour parmi nous !</h2>
+            <p class="message" role="alert" th:if="${param.error}">Email ou mot de passe incorrect.</p>
+            <p class="message" th:if="${param.logout}">Vous êtes déconnecté.</p>
+
+            <label for="username">Adresse e-mail</label>
+            <input id="username" type="email" name="username" autocomplete="username" required>
+
+            <label for="password">Mot de passe</label>
+            <div class="champ-mot-de-passe">
+                <input id="password" type="password" name="password" autocomplete="current-password" required>
+                <button class="visibilite-mot-de-passe" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">
+                    <svg class="icone-oeil" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                        <path class="oeil-barre" d="m4 4 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden/>
+                    </svg>
+                </button>
+            </div>
+
+            <button class="bouton" type="submit">Se connecter →</button>
+        </form>
+    </main>
+    <script th:src="@{/js/login.js}" defer></script>
+</body>
+</html>

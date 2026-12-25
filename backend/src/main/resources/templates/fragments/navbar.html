@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="barre" th:fragment="navbar(actif)">
+    <span class="logo">Stage<b>Hub</b></span>
+    <nav aria-label="Menu administrateur">
+        <a th:href="@{/admin/statistiques}"
+            th:classappend="${actif == 'statistiques'} ? 'lien-actif'">Statistiques</a>
+        <a th:href="@{/admin/etudiants}"
+           th:classappend="${actif == 'etudiants'} ? 'lien-actif'">Gestion des étudiants</a>
+        <a th:href="@{/admin/enseignants}"
+           th:classappend="${actif == 'enseignants'} ? 'lien-actif'">Gestion des enseignants</a>
+        <a th:href="@{/admin/entreprises}"
+            th:classappend="${actif == 'entreprises'} ? 'lien-actif'">Gestion des entreprises</a>
+        <a th:href="@{/admin/stages}"
+            th:classappend="${actif == 'stages'} ? 'lien-actif'">Gestion des stages</a>
+    </nav>
+    <form th:action="@{/logout}" method="post">
+        <button class="bouton contour" type="submit">Déconnexion</button>
+    </form>
+</header>
+<header class="barre" th:fragment="enseignant">
+    <span class="logo">Stage<b>Hub</b></span>
+    <form th:action="@{/logout}" method="post"><button class="bouton contour">Déconnexion</button></form>
+</header>
+<header class="barre" th:fragment="etudiant">
+    <span class="logo">Stage<b>Hub</b></span>
+    <form th:action="@{/logout}" method="post"><button class="bouton contour">Déconnexion</button></form>
+</header>
+</body>
+</html>

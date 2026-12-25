@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>StageHub - Détail du stage</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: navbar('stages')}"></header>
+<main class="page page-admin">
+    <h1 th:text="${stage.sujet}"></h1>
+    <p class="message" th:if="${erreur}" th:text="${erreur}"></p>
+
+    <div class="carte">
+        <p th:text="${stage.description}"></p>
+        <p th:text="|Étudiant : ${stage.etudiant.nom} ${stage.etudiant.prenom}|"></p>
+        <p th:text="|Entreprise : ${stage.entreprise.raisonSociale}|"></p>
+        <p th:text="|Du ${stage.dateDebut} au ${stage.dateFin} - ${stage.statut}|"></p>
+        <p th:text="${affectation != null} ? |Encadrant : ${affectation.enseignant.nom} ${affectation.enseignant.prenom}| : 'Aucun encadrant'"></p>
+        <p th:if="${stage.motifAnnulation}" th:text="|Motif : ${stage.motifAnnulation}|"></p>
+    </div>
+
+    <th:block th:if="${stage.estModifiable()}">
+        <form class="actions-formulaire" th:action="@{/admin/stages/{id}/affecter(id=${stage.id})}" method="post">
+            <select name="enseignantId" required>
+                <option value="">Choisir un encadrant</option>
+                <option th:each="e : ${enseignants}" th:value="${e.id}" th:text="|${e.nom} ${e.prenom}|"></option>
+            </select>
+            <button class="bouton">Affecter</button>
+        </form>
+        <form class="actions-formulaire" th:if="${stage.statut.name() == 'PLANIFIE'}"
+              th:action="@{/admin/stages/{id}/demarrer(id=${stage.id})}" method="post">
+            <button class="bouton">Démarrer le stage</button>
+        </form>
+        <form class="actions-formulaire" th:action="@{/admin/stages/{id}/annuler(id=${stage.id})}" method="post">
+            <input name="motif" placeholder="Motif d'annulation" maxlength="300" required>
+            <button class="bouton bouton-etat-actif secondaire">Annuler le stage</button>
+        </form>
+    </th:block>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Accueil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="barre">
+        <a class="logo" href="#accueil" aria-label="StageHub, accueil">Stage<b>Hub</b></a>
+        <nav aria-label="Navigation principale">
+            <a class="lien-actif" href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#fonctions">Fonctionnalités</a>
+            <a th:href="@{/login}">Connexion</a>
+        </nav>
+        <a class="bouton contour" th:href="@{/login}">Se connecter</a>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero">
+            <div class="hero-texte">
+                <span class="badge"><span aria-hidden="true">✦</span> Plateforme de gestion des stages</span>
+                <h1>Simplifiez le suivi de vos <b>stagiaires</b></h1>
+                <p>De l'affectation au rapport final, suivez chaque étape du stage avec une solution moderne, simple et efficace.</p>
+                <div class="hero-actions">
+                    <a class="bouton" th:href="@{/login}"><span aria-hidden="true">→</span> Commencer maintenant</a>
+                    <a class="bouton secondaire" href="#apropos">En savoir plus <span aria-hidden="true">⌄</span></a>
+                </div>
+            </div>
+            <div class="hero-visuel">
+                <img th:src="@{/images/hero-stages.svg}" alt="Illustration d'un ordinateur présentant les étapes du suivi de stage">
+            </div>
+        </section>
+
+        <section id="apropos" class="avantages" aria-label="Les avantages de StageHub">
+            <div class="avantage">
+                <span class="icone" aria-hidden="true">ϟ</span>
+                <div><h2>Processus optimisé</h2><p>Gagnez du temps</p></div>
+            </div>
+            <div class="avantage">
+                <span class="icone" aria-hidden="true">▥</span>
+                <div><h2>Suivi en temps réel</h2><p>Gardez le contrôle</p></div>
+            </div>
+            <div class="avantage">
+                <span class="icone" aria-hidden="true">✓</span>
+                <div><h2>Gestion sécurisée</h2><p>Vos données protégées</p></div>
+            </div>
+            <div class="avantage">
+                <span class="icone" aria-hidden="true">♧</span>
+                <div><h2>Expérience fluide</h2><p>Pour tous les utilisateurs</p></div>
+            </div>
+        </section>
+    </main>
+
+    <section id="fonctions" class="cartes">
+        <div class="carte"><span class="carte-numero">01</span><h3>Administration</h3><p>Gérez les étudiants, les enseignants, les entreprises et les stages depuis un seul espace.</p></div>
+        <div class="carte"><span class="carte-numero">02</span><h3>Encadrement</h3><p>Planifiez les réunions, partagez vos observations et validez les étapes du parcours.</p></div>
+        <div class="carte"><span class="carte-numero">03</span><h3>Espace étudiant</h3><p>Consultez l'avancement du stage et retrouvez facilement les livrables à remettre.</p></div>
+    </section>
+</body>
+</html>

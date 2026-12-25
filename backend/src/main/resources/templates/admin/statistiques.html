@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Statistiques</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: navbar('statistiques')}"></header>
+<main class="page page-admin page-statistiques">
+    <header class="entete-page">
+        <div>
+            <p class="sur-titre">Administration</p>
+            <h1>Statistiques</h1>
+            <p class="description-page">Suivez l’activité des stages et la progression des étapes.</p>
+        </div>
+    </header>
+
+    <section class="section-statistiques" aria-labelledby="titre-statut">
+        <h2 id="titre-statut">Stages par statut</h2>
+        <div class="stats-cartes">
+            <article class="carte stat-carte" th:each="s : ${stats.stagesParStatut()}">
+                <p class="stat-libelle" th:text="${s.key}"></p>
+                <p class="chiffre" th:text="${s.value}"></p>
+            </article>
+        </div>
+    </section>
+
+    <section class="carte progression-stat" aria-labelledby="titre-progression">
+        <div class="progression-entete">
+            <div>
+                <h2 id="titre-progression">Progression des étapes</h2>
+                <p>Part des étapes validées pour l’ensemble des stages.</p>
+            </div>
+            <strong class="progression-valeur" th:text="|${#numbers.formatDecimal(stats.tauxEtapesValidees(), 1, 1)} %|"></strong>
+        </div>
+        <progress max="100" th:value="${stats.tauxEtapesValidees()}" aria-label="Pourcentage des étapes validées"></progress>
+    </section>
+
+    <div class="repartitions-statistiques">
+        <section class="carte section-repartition" aria-labelledby="titre-entreprise">
+            <h2 id="titre-entreprise">Stages par entreprise</h2>
+            <table class="table-etudiants table-statistiques">
+                <thead><tr><th scope="col">Entreprise</th><th scope="col">Nombre</th></tr></thead>
+                <tbody>
+                    <tr th:each="r : ${stats.stagesParEntreprise()}">
+                        <td th:text="${r.libelle()}"></td>
+                        <td class="nombre-statistique" th:text="${r.nombre()}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(stats.stagesParEntreprise())}">
+                        <td class="tableau-vide" colspan="2">Aucune donnée.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="carte section-repartition" aria-labelledby="titre-encadrant">
+            <h2 id="titre-encadrant">Stages par encadrant</h2>
+            <table class="table-etudiants table-statistiques">
+                <thead><tr><th scope="col">Encadrant</th><th scope="col">Nombre</th></tr></thead>
+                <tbody>
+                    <tr th:each="r : ${stats.stagesParEncadrant()}">
+                        <td th:text="${r.libelle()}"></td>
+                        <td class="nombre-statistique" th:text="${r.nombre()}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(stats.stagesParEncadrant())}">
+                        <td class="tableau-vide" colspan="2">Aucune donnée.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+    <div class="graphes">
+        <section class="carte graphe-carte">
+            <h2>Stages par statut</h2>
+            <div class="conteneur-graphe"><canvas id="gStatuts" role="img" aria-label="Répartition des stages par statut"></canvas></div>
+        </section>
+        <section class="carte graphe-carte">
+            <h2>Stages par entreprise</h2>
+            <div class="conteneur-graphe"><canvas id="gEntreprises" role="img" aria-label="Nombre de stages par entreprise"></canvas></div>
+        </section>
+        <section class="carte graphe-carte">
+            <h2>Stages par encadrant</h2>
+            <div class="conteneur-graphe"><canvas id="gEncadrants" role="img" aria-label="Nombre de stages par encadrant"></canvas></div>
+        </section>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+    const couleurs = ['#bd6076', '#d99a69', '#6f9b87', '#8c7aa8', '#c9ae5b', '#648298', '#c77d6a'];
+    Chart.defaults.color = '#715b50';
+    Chart.defaults.font.family = '"Segoe UI", Arial, sans-serif';
+    Chart.defaults.font.size = 12;
+
+    function graphe(id, type, labels, valeurs) {
+        const circulaire = type === 'doughnut';
+        new Chart(document.getElementById(id), {
+            type: type,
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Stages',
+                    data: valeurs,
+                    backgroundColor: valeurs.map((_, index) => couleurs[index % couleurs.length]),
+                    borderColor: circulaire ? '#fffaf6' : 'transparent',
+                    borderWidth: circulaire ? 4 : 0,
+                    borderRadius: circulaire ? 0 : 8,
+                    borderSkipped: false,
+                    hoverOffset: circulaire ? 8 : 0,
+                    maxBarThickness: 24
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 650 },
+                cutout: circulaire ? '70%' : undefined,
+                indexAxis: circulaire ? 'x' : 'y',
+                plugins: {
+                    legend: circulaire
+                        ? { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 16 } }
+                        : { display: false },
+                    tooltip: {
+                        backgroundColor: '#43291f',
+                        titleColor: '#fff5ee',
+                        bodyColor: '#fff5ee',
+                        padding: 12,
+                        cornerRadius: 10,
+                        boxPadding: 4
+                    }
+                },
+                scales: circulaire ? {} : {
+                    x: {
+                        beginAtZero: true,
+                        border: { display: false },
+                        grid: { color: '#f0e5dd', drawTicks: false },
+                        ticks: { precision: 0, padding: 8 }
+                    },
+                    y: {
+                        border: { display: false },
+                        grid: { display: false },
+                        ticks: { padding: 8 }
+                    }
+                }
+            }
+        });
+    }
+
+    graphe('gStatuts', 'doughnut', /*[[${statuts}]]*/ [], /*[[${totauxStatuts}]]*/ []);
+    graphe('gEntreprises', 'bar', /*[[${entreprises}]]*/ [], /*[[${totauxEntreprises}]]*/ []);
+    graphe('gEncadrants', 'bar', /*[[${encadrants}]]*/ [], /*[[${totauxEncadrants}]]*/ []);
+</script>
+</body>
+</html>
