@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>StageHub - Ajouter un stage</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: navbar('stages')}"></header>
+<main class="page page-admin">
+    <h1>Ajouter un stage</h1>
+    <form class="carte formulaire-etudiant" th:action="@{/admin/stages/ajouter}" th:object="${stageForm}" method="post">
+        <div class="erreurs-formulaire" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+        <section class="groupe-champs">
+            <label class="champ-form">Sujet <input th:field="*{sujet}" maxlength="150" required><small class="erreur-champ" th:errors="*{sujet}"></small></label>
+            <label class="champ-form">Description <textarea th:field="*{description}" maxlength="2000" required></textarea><small class="erreur-champ" th:errors="*{description}"></small></label>
+            <label class="champ-form">Date de début <input th:field="*{dateDebut}" type="date" required><small class="erreur-champ" th:errors="*{dateDebut}"></small></label>
+            <label class="champ-form">Date de fin <input th:field="*{dateFin}" type="date" required><small class="erreur-champ" th:errors="*{dateFin}"></small></label>
+            <label class="champ-form">Étudiant
+                <select th:field="*{etudiantId}" required>
+                    <option value="">Choisir</option>
+                    <option th:each="e : ${etudiants}" th:value="${e.id}" th:text="|${e.nom} ${e.prenom}|"></option>
+                </select>
+            </label>
+            <label class="champ-form">Entreprise
+                <select th:field="*{entrepriseId}" required>
+                    <option value="">Choisir</option>
+                    <option th:each="e : ${entreprises}" th:value="${e.id}" th:text="|${e.raisonSociale} - ${e.ville}|"></option>
+                </select>
+            </label>
+        </section>
+        <footer class="actions-formulaire">
+            <a class="lien-retour" th:href="@{/admin/stages}">Annuler</a>
+            <button class="bouton">Enregistrer</button>
+        </footer>
+    </form>
+</main>
+</body>
+</html>

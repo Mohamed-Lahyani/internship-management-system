@@ -10,6 +10,8 @@
            th:classappend="${actif == 'enseignants'} ? 'lien-actif'">Gestion des enseignants</a>
         <a th:href="@{/admin/entreprises}"
             th:classappend="${actif == 'entreprises'} ? 'lien-actif'">Gestion des entreprises</a>
+        <a th:href="@{/admin/stages}"
+            th:classappend="${actif == 'stages'} ? 'lien-actif'">Gestion des stages</a>
     </nav>
     <form th:action="@{/logout}" method="post">
         <button class="bouton contour" type="submit">Déconnexion</button>

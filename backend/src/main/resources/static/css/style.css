@@ -160,6 +160,10 @@ th, td { padding:10px; text-align:left; border-bottom:1px solid var(--sable); }
 .table-etudiants .bouton-etat-inactif { background:#a42b4b; }
 .table-etudiants .tableau-vide { padding:36px 16px; color:#745d51; text-align:center; }
 
+select, textarea { width:100%; max-width:420px; padding:11px; border:1px solid #dfc8b9; border-radius:10px; background:#fffdfb; font:inherit; }
+textarea { min-height:90px; resize:vertical; }
+
+
 @media (max-width: 760px) {
     .connexion { grid-template-columns:1fr; gap:28px; padding:36px 7%; }
     .connexion > section { width:100%; max-width:540px; margin:0 auto; }
