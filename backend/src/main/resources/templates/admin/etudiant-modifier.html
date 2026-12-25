@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Modifier un étudiant</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page page-admin">
+    <header class="entete-page">
+        <div>
+            <p class="sur-titre">Administration</p>
+            <h1>Modifier un étudiant</h1>
+            <p class="description-page" th:text="|${etudiant.matricule} - ${etudiant.email} - ${etudiant.niveau}, ${etudiant.specialite}|"></p>
+        </div>
+        <a class="lien-retour" th:href="@{/admin/etudiants}">← Retour à la liste</a>
+    </header>
+
+    <form class="carte formulaire-etudiant" th:action="@{/admin/etudiants/{id}/modifier(id=${etudiant.id})}" th:object="${profilForm}" method="post">
+        <section class="groupe-champs">
+            <div class="champ-form">
+                <label for="nom">Nom</label>
+                <input id="nom" th:field="*{nom}" maxlength="50" required>
+                <small class="erreur-champ" th:errors="*{nom}"></small>
+            </div>
+            <div class="champ-form">
+                <label for="prenom">Prénom</label>
+                <input id="prenom" th:field="*{prenom}" maxlength="50" required>
+                <small class="erreur-champ" th:errors="*{prenom}"></small>
+            </div>
+        </section>
+        <footer class="actions-formulaire">
+            <a class="lien-retour" th:href="@{/admin/etudiants}">Annuler</a>
+            <button class="bouton" type="submit">Enregistrer</button>
+        </footer>
+    </form>
+</main>
+</body>
+</html>

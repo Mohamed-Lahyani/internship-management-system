@@ -150,6 +150,7 @@ th, td { padding:10px; text-align:left; border-bottom:1px solid var(--sable); }
 .table-etudiants tbody tr:last-child td { border-bottom:0; }
 .table-etudiants tbody tr:not(:last-child):hover { background:#fffdfb; }
 .table-etudiants .matricule-etudiant { color:var(--accent); font-weight:700; white-space:nowrap; }
+.table-etudiants td .lien-retour { margin-left:10px; }
 .table-etudiants .ligne { align-items:center; gap:7px; }
 .table-etudiants .ligne input { width:110px; min-width:90px; padding:9px 10px; border-color:#e5d2c6; border-radius:8px; }
 .table-etudiants .bouton-compact { min-height:38px; padding:8px 12px; border-radius:9px; font-size:.82rem; white-space:nowrap; }

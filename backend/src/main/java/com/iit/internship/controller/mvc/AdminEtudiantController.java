@@ -62,4 +62,34 @@ public class AdminEtudiantController {
         model.addAttribute("etudiants", service.listerEtudiants());
         return "admin/etudiants";
     }
+
+    @GetMapping("/{id}/modifier")
+public String formulaireModification(@PathVariable UUID id, Model model) {
+    var etudiant = trouver(id);
+    ProfilForm form = new ProfilForm();
+    form.setNom(etudiant.getNom());
+    form.setPrenom(etudiant.getPrenom());
+    model.addAttribute("profilForm", form);
+    model.addAttribute("etudiant", etudiant);
+    return "admin/etudiant-modifier";
+}
+
+@PostMapping("/{id}/modifier")
+public String modifier(@PathVariable UUID id, @Valid @ModelAttribute ProfilForm profilForm,
+                       BindingResult erreurs, Model model) {
+    if (erreurs.hasErrors()) {
+        model.addAttribute("etudiant", trouver(id));
+        return "admin/etudiant-modifier";
+    }
+    service.modifierProfil(id, profilForm.getNom(), profilForm.getPrenom());
+    return "redirect:/admin/etudiants";
+}
+
+private com.iit.internship.model.Etudiant trouver(UUID id) {
+    return service.listerEtudiants().stream()
+            .filter(e -> e.getId().equals(id))
+            .findFirst()
+            .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.NOT_FOUND));
+}
 }

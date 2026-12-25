@@ -39,11 +39,8 @@
                         <td th:text="${e.email}"></td>
                         <td th:text="|${e.niveau} - ${e.specialite}|"></td>
                         <td>
-                            <form class="ligne" th:action="@{/admin/etudiants/{id}/profil(id=${e.id})}" method="post">
-                                <input name="nom" th:value="${e.nom}" maxlength="50" aria-label="Nom de l’étudiant" required>
-                                <input name="prenom" th:value="${e.prenom}" maxlength="50" aria-label="Prénom de l’étudiant" required>
-                                <button class="bouton bouton-compact" type="submit">Modifier</button>
-                            </form>
+                            <span th:text="|${e.nom} ${e.prenom}|"></span>
+                            <a class="lien-retour" th:href="@{/admin/etudiants/{id}/modifier(id=${e.id})}">Modifier</a>
                         </td>
                         <td>
                             <form class="form-etat" th:action="@{/admin/etudiants/{id}/etat(id=${e.id})}" method="post">
