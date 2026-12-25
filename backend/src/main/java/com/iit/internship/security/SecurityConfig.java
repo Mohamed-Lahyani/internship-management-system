@@ -52,8 +52,9 @@ public class SecurityConfig {
                         .requestMatchers("/enseignant/**").hasRole("ENSEIGNANT")
                         .requestMatchers("/etudiant/**").hasRole("ETUDIANT")
                         .anyRequest().authenticated())
-                .formLogin(Customizer.withDefaults())
-                .logout(Customizer.withDefaults())
+                        .formLogin(form -> form
+                        .loginPage("/login").defaultSuccessUrl("/espace", true).permitAll())
+                        .logout(Customizer.withDefaults())
                 .build();
     }
 }

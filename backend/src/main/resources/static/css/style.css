@@ -94,6 +94,32 @@ body {
 .carte h3 { margin: 12px 0 8px; font-size: 1.2rem; }
 .carte p { margin: 0; color: #70594e; line-height: 1.6; }
 
+.connexion { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr); align-items:center; gap:clamp(32px,7vw,96px); min-height:100vh; padding:40px 8%; }
+.connexion > section { max-width:560px; }
+.connexion .logo { color:var(--marron); text-decoration:none; }
+.connexion h1 { font-size:clamp(2rem,4vw,3.2rem); line-height:1.1; }
+.connexion h1 b { display:block; }
+.connexion-illustration { display:block; width:min(100%,520px); max-height:300px; margin:24px auto 0; object-fit:contain; }
+.formulaire { display:flex; flex-direction:column; gap:10px; width:100%; max-width:430px; justify-self:center; }
+.formulaire h2 { margin:0 0 8px; text-align:center; }
+.formulaire input { padding:13px; border:1px solid #d7b6a5; border-radius:10px; background:#fff; font:inherit; }
+.champ-mot-de-passe { display:flex; align-items:center; border:1px solid #d7b6a5; border-radius:10px; background:#fff; }
+.formulaire .champ-mot-de-passe input { flex:1; min-width:0; border:0; background:transparent; }
+.champ-mot-de-passe:focus-within { outline:2px solid #bd174f55; border-color:var(--accent); }
+.visibilite-mot-de-passe { display:grid; flex:0 0 44px; width:44px; height:44px; place-items:center; padding:0; border:0; border-radius:8px; background:transparent; color:#745d51; cursor:pointer; }
+.visibilite-mot-de-passe:hover { color:var(--accent); }
+.visibilite-mot-de-passe:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.visibilite-mot-de-passe svg { width:20px; height:20px; }
+.formulaire button { margin-top:12px; font:inherit; cursor:pointer; }
+.message { margin:0; padding:10px; border-radius:10px; background:var(--rose); }
+
+@media (max-width: 760px) {
+    .connexion { grid-template-columns:1fr; gap:28px; padding:36px 7%; }
+    .connexion > section { width:100%; max-width:540px; margin:0 auto; }
+    .connexion-illustration { max-height:220px; margin-top:16px; }
+    .formulaire { justify-self:center; }
+}
+
 @media (max-width: 800px) {
     .barre { flex-wrap: wrap; gap: 12px; padding: 14px 5%; }
     .barre nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
