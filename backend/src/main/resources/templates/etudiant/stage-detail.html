@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>StageHub - Détail de mon stage</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: etudiant}"></header>
+<main class="page page-admin">
+    <a class="lien-retour" th:href="@{/etudiant/stages}">← Retour à mon stage</a>
+    <header class="entete-stage-etudiant">
+        <div>
+            <p class="sur-titre">Mon stage</p>
+            <h1 th:text="${stage.sujet}"></h1>
+        </div>
+        <span class="statut-etudiant" th:text="${stage.statut}"></span>
+    </header>
+    <p class="message" th:if="${erreur}" th:text="${erreur}"></p>
+
+    <section class="infos-stage-etudiant">
+        <article>
+            <span>Entreprise</span>
+            <strong th:text="${stage.entreprise.raisonSociale}"></strong>
+        </article>
+        <article>
+            <span>Durée</span>
+            <strong th:text="|Du ${stage.dateDebut} au ${stage.dateFin}|"></strong>
+        </article>
+        <article>
+            <span>Encadrant</span>
+            <strong th:text="${affectation != null} ? |${affectation.enseignant.prenom} ${affectation.enseignant.nom}| : 'Aucun encadrant'"></strong>
+        </article>
+    </section>
+
+    <p class="description-stage-etudiant" th:text="${stage.description}"></p>
+
+    <section class="section-etudiant">
+        <h2>Réunions</h2>
+        <p class="etat-vide-etudiant" th:if="${#lists.isEmpty(reunions)}">Aucune réunion planifiée.</p>
+        <article class="element-etudiant" th:each="r : ${reunions}">
+            <div>
+                <strong th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}"></strong>
+                <span th:text="${r.statut}"></span>
+            </div>
+            <p th:text="${r.ordreDuJour}"></p>
+        </article>
+    </section>
+
+    <section class="section-etudiant">
+        <h2>Observations de l'encadrant</h2>
+        <p class="etat-vide-etudiant" th:if="${#lists.isEmpty(observations)}">Aucune observation.</p>
+        <article class="element-etudiant" th:each="o : ${observations}">
+            <strong th:text="${o.type}"></strong>
+            <p th:text="${o.contenu}"></p>
+        </article>
+    </section>
+
+    <th:block th:if="${stage.statut.name() == 'EN_COURS'}">
+        <section class="section-etudiant">
+            <h2>Déclarer mon avancement</h2>
+            <form class="formulaire-avancement" th:action="@{/etudiant/stages/{s}/progressions(s=${stage.id})}" method="post">
+                <label>
+                    <span>Étape</span>
+                    <select name="etape"><option th:each="e : ${etapes}" th:value="${e}" th:text="${e}"></option></select>
+                </label>
+                <label>
+                    <span>Travail réalisé</span>
+                    <input name="description" placeholder="Décrivez votre avancement" maxlength="2000" required>
+                </label>
+                <label>
+                    <span>Pourcentage</span>
+                    <input name="pourcentage" type="number" min="0" max="100" placeholder="0" required>
+                </label>
+                <button class="bouton" type="submit">Déclarer</button>
+            </form>
+        </section>
+    </th:block>
+
+    <section class="section-etudiant">
+        <h2>Mes étapes</h2>
+        <p class="etat-vide-etudiant" th:if="${#lists.isEmpty(progressions)}">Aucune étape déclarée.</p>
+        <article class="element-etudiant progression-etudiant" th:each="p : ${progressions}">
+            <div class="entete-progression-etudiant">
+                <div>
+                    <strong th:text="${p.etape}"></strong>
+                    <span th:text="${p.statut}"></span>
+                </div>
+                <b th:text="|${p.pourcentage} %|"></b>
+            </div>
+            <p th:text="${p.description}"></p>
+            <p class="commentaire-etudiant" th:if="${p.commentaire}" th:text="|Commentaire : ${p.commentaire}|"></p>
+            <div th:each="l : ${livrables}">
+                <a class="lien-livrable" th:if="${l.progression.id == p.id}"
+                   th:href="${l.url}" th:text="${l.nom}" target="_blank" rel="noopener"></a>
+            </div>
+            <form class="formulaire-livrable" th:if="${p.estEnAttente() and stage.statut.name() == 'EN_COURS'}"
+                  th:action="@{/etudiant/stages/{s}/progressions/{id}/livrables(s=${stage.id},id=${p.id})}" method="post">
+                <input name="nom" placeholder="Nom du livrable" maxlength="100" required>
+                <select name="type"><option th:each="t : ${types}" th:value="${t}" th:text="${t}"></option></select>
+                <input name="url" type="url" placeholder="https://..." maxlength="500" required>
+                <button class="bouton" type="submit">Déposer</button>
+            </form>
+        </article>
+    </section>
+</main>
+</body>
+</html>

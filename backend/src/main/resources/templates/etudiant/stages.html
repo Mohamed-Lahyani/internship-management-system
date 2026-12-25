@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>StageHub - Mon stage</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: etudiant}"></header>
+<main class="page page-admin">
+    <header class="entete-page">
+        <div>
+            <p class="sur-titre">Espace étudiant</p>
+            <h1>Mon stage</h1>
+            <p class="description-page">Consultez les informations de votre stage et suivez votre avancement.</p>
+        </div>
+    </header>
+
+    <p class="etat-vide-etudiant" th:if="${#lists.isEmpty(stages)}">Aucun stage pour le moment.</p>
+    <div class="liste-stages-etudiant">
+        <article class="carte-stage-etudiant" th:each="s : ${stages}">
+            <div class="entete-carte-etudiant">
+                <div>
+                    <span class="sur-titre">Stage</span>
+                    <h2 th:text="${s.sujet}"></h2>
+                </div>
+                <span class="statut-etudiant" th:text="${s.statut}"></span>
+            </div>
+            <p class="entreprise-etudiant" th:text="${s.entreprise.raisonSociale}"></p>
+            <a class="bouton bouton-compact" th:href="@{/etudiant/stages/{id}(id=${s.id})}">Voir mon stage</a>
+        </article>
+    </div>
+</main>
+</body>
+</html>

@@ -142,10 +142,12 @@
                            th:href="${l.url}" target="_blank" rel="noopener">Ouvrir</a>
                     </p>
                 </div>
-                <form class="actions-progression" th:if="${p.estEnAttente()}" method="post">
+                <form class="ligne actions-progression" th:if="${p.estEnAttente()}" method="post"
+                    th:action="@{/enseignant/stages/{s}/progressions/{id}/valider(s=${stage.id},id=${p.id})}">
                     <input name="commentaire" placeholder="Commentaire (motif si refus)" maxlength="1000">
-                    <button class="bouton" type="submit" th:formaction="@{/enseignant/stages/{s}/progressions/{id}/valider(s=${stage.id},id=${p.id})}">Valider</button>
-                    <button class="bouton bouton-secondaire-danger" type="submit" th:formaction="@{/enseignant/stages/{s}/progressions/{id}/refuser(s=${stage.id},id=${p.id})}">Refuser</button>
+                    <button class="bouton" type="submit">Valider</button>
+                    <button class="bouton bouton-secondaire-danger" type="submit"
+                            th:formaction="@{/enseignant/stages/{s}/progressions/{id}/refuser(s=${stage.id},id=${p.id})}">Refuser</button>
                 </form>
             </article>
         </div>
