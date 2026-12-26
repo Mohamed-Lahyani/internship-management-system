@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { CanActivateFn, Router } from '@angular/router';
 import { catchError, firstValueFrom, throwError } from 'rxjs';
@@ -8,7 +8,9 @@ import { Moi } from './modeles';
 @Injectable({ providedIn: 'root' })
 export class Session {
   moi: Moi | null = null;
-  erreur = '';
+  private readonly messageErreur = signal('');
+  get erreur() { return this.messageErreur(); }
+  set erreur(message: string) { this.messageErreur.set(message); }
 }
 
 /** Affiche les erreurs de l'API. Le jeton CSRF est ajouté automatiquement par Angular. */

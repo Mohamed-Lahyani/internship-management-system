@@ -188,8 +188,8 @@ export class AdminStagesComponent implements OnInit {
     this.creationEnCours = true;
     try {
       const payload = {
-        etudiantId: Number(this.f.etudiantId),
-        entrepriseId: Number(this.f.entrepriseId),
+        etudiantId: this.f.etudiantId,
+        entrepriseId: this.f.entrepriseId,
         sujet: (this.f.sujet || '').trim(),
         description: (this.f.description || '').trim(),
         dateDebut: this.f.dateDebut,
