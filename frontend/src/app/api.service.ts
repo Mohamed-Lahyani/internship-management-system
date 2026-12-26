@@ -10,8 +10,15 @@ export class ApiService {
 
   moi() { return this.http.get<M.Moi>('/api/moi'); }
   connexion(email: string, motDePasse: string) {
-    return this.http.post('/api/login', new HttpParams().set('username', email).set('password', motDePasse));
-  }
+  const body = new HttpParams()
+    .set('username', email)
+    .set('password', motDePasse);
+
+  return this.http.post('/api/login', body.toString(), {
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    withCredentials: true,
+  });
+}
   deconnexion() { return this.http.post('/api/logout', {}); }
 
   // Administrateur
