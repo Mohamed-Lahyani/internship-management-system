@@ -87,7 +87,7 @@ class SecurityIntegrationTests {
             mockMvc.perform(get(prefixe + "/enseignant/stages").with(user("e").roles("ETUDIANT")))
                     .andExpect(status().isForbidden());
             mockMvc.perform(get(prefixe + "/admin/stages").with(user("a").roles("ADMIN")))
-                    .andExpect(prefixe.isEmpty() ? status().isOk() : status().isNotFound());
+                    .andExpect(status().isOk());
         }
     }
 
