@@ -1,1 +1,37 @@
-/* You can add global styles to this file, and also import other style files */
+:root { color-scheme: light; --fonce: #06668c; --moyen: #427aa1; --clair: #ebf2fa; --vert: #679436; --citron: #a5be00;
+  --encre: #0d3447; --gris: #54707f; --bord: #cfdfee; --carte: #fff; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 15px/1.55 "Segoe UI", system-ui, sans-serif; background: var(--clair); color: var(--encre); }
+main { max-width: 960px; margin: auto; padding: 32px 20px 64px; }
+h1 { font-size: 2rem; margin: 0 0 4px; line-height: 1.2; } h2 { font-size: 1.15rem; margin: 0 0 12px; }
+a { color: var(--fonce); }
+.sur { color: var(--fonce); font-weight: 700; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 4px; }
+.gris { color: var(--gris); }
+.tete { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 20px 24px; margin-bottom: 18px;
+  box-shadow: 0 6px 20px #06668c0d; }
+.hero { background: linear-gradient(120deg, #fff, #d6e6f4); }
+.btn { display: inline-block; font: 600 .95rem "Segoe UI", system-ui, sans-serif; background: var(--fonce); color: #fff;
+  border: 1px solid var(--fonce); border-radius: 99px; padding: 9px 22px; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--encre); }
+.btn.contour { background: transparent; color: var(--fonce); }
+.btn.contour:hover { background: #fff; }
+.btn.petit { padding: 5px 14px; font-size: .82rem; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--citron); outline-offset: 2px; }
+input, select, textarea { font: inherit; color: inherit; background: #fff; border: 1px solid #b7cde0; border-radius: 10px; padding: 9px 12px;
+  box-sizing: border-box; width: 100%; }
+label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; align-items: end; }
+.large { grid-column: 1 / -1; }
+.defile { overflow-x: auto; padding: 0; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #dceaf6; text-align: left; font-size: .8rem; padding: 12px 16px; }
+td { padding: 14px 16px; border-top: 1px solid var(--bord); }
+td.code { color: var(--fonce); font-weight: 700; }
+tr.inactif td { opacity: .55; }
+.etat { display: inline-block; font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #dceaf6; color: var(--fonce); }
+.etat.EN_COURS, .etat.VALIDEE, .etat.REALISE { background: #e6f0da; color: #3f6118; }
+.etat.EN_ATTENTE_VALIDATION, .etat.PLANIFIE { background: #f0f5c9; color: #525f00; }
+.etat.ANNULE, .etat.REFUSEE { background: #fbe4e4; color: #8c1d1d; }
+.erreur { background: #fbe4e4; color: #8c1d1d; padding: 12px 16px; border-radius: 10px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }

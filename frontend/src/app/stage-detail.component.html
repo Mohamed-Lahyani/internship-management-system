@@ -1,0 +1,91 @@
+<ng-container *ngIf="d">
+  <p><a routerLink="/mes-stages">← {{ etudiant ? 'Mon stage' : 'Mes étudiants' }}</a></p>
+  <div class="carte hero">
+    <p class="sur">Suivi du stage</p>
+    <h1>{{ d.stage.sujet }}</h1>
+    <div class="tete"><span><b>{{ d.stage.etudiant }}</b> chez {{ d.stage.entreprise }}. Encadrant : {{ d.stage.encadrant || 'aucun' }}</span>
+      <span class="etat" [ngClass]="d.stage.statut">{{ d.stage.statut }}</span></div>
+    <p class="gris">{{ d.stage.description }}</p>
+  </div>
+
+  <ol class="etapes">
+    <li *ngFor="let e of etapes" [class]="etat(e)"><b>{{ e }}</b><small>{{ etat(e) }}</small></li>
+  </ol>
+
+  <h2>Avancement</h2>
+  <article class="carte" *ngFor="let p of d.progressions">
+    <p><b>{{ p.etape }}</b> ({{ p.pourcentage }} %) <span class="etat" [ngClass]="p.statut">{{ p.statut }}</span></p>
+    <p>{{ p.description }}</p>
+    <p *ngIf="p.commentaire">Encadrant : {{ p.commentaire }}</p>
+    <ng-container *ngFor="let l of d.livrables">
+      <p *ngIf="l.progressionId === p.id"><a [href]="l.url" target="_blank" rel="noopener">{{ l.nom }}</a> ({{ l.type }})</p>
+    </ng-container>
+    <ng-container *ngIf="!etudiant && p.statut === 'EN_ATTENTE_VALIDATION'">
+      <button class="btn contour petit" (click)="decider(p.id, 'valider')">Valider</button>
+      <button class="btn contour petit" (click)="decider(p.id, 'refuser')">Refuser</button>
+    </ng-container>
+  </article>
+
+  <ng-container *ngIf="etudiant">
+    <form class="carte grille" (ngSubmit)="declarer()">
+      <h2 class="large">Déclarer mon avancement</h2>
+      <select name="etape" aria-label="Étape" [(ngModel)]="progression.etape" required>
+        <option *ngFor="let e of etapes" [value]="e">{{ e }}</option>
+      </select>
+      <input type="number" min="0" max="100" name="pourcentage" [(ngModel)]="progression.pourcentage" placeholder="Pourcentage" required>
+      <textarea class="large" name="description" [(ngModel)]="progression.description" placeholder="Travail réalisé" required></textarea>
+      <button class="btn">Déclarer</button>
+    </form>
+    <form class="carte grille" (ngSubmit)="deposer()" *ngIf="enAttente.length">
+      <h2 class="large">Déposer un livrable</h2>
+      <select name="progressionId" aria-label="Étape du livrable" [(ngModel)]="livrable.progressionId" required>
+        <option *ngFor="let p of enAttente" [value]="p.id">{{ p.etape }}</option>
+      </select>
+      <input name="nom" [(ngModel)]="livrable.nom" placeholder="Nom" required>
+      <select name="type" aria-label="Type" [(ngModel)]="livrable.type" required>
+        <option>RAPPORT</option><option>CODE_SOURCE</option><option>PRESENTATION</option><option>AUTRE</option>
+      </select>
+      <input type="url" name="url" [(ngModel)]="livrable.url" placeholder="https://..." required>
+      <button class="btn">Déposer</button>
+    </form>
+  </ng-container>
+
+  <h2>Réunions de suivi</h2>
+  <article class="carte" *ngFor="let s of d.suivis">
+    <p><b>{{ s.dateHeure | date:'dd/MM/yyyy HH:mm' }}</b> ({{ s.mode }}) <span class="etat" [ngClass]="s.statut">{{ s.statut }}</span></p>
+    <p>{{ s.ordreDuJour }}</p>
+    <p *ngIf="s.compteRendu">Compte rendu : {{ s.compteRendu }}</p>
+    <ng-container *ngIf="!etudiant && s.statut === 'PLANIFIE'">
+      <button class="btn contour petit" (click)="realiser(s.id)">Saisir le compte rendu</button>
+      <button class="btn contour petit" (click)="faire(api.annulerSuivi(id, s.id))">Annuler la réunion</button>
+    </ng-container>
+  </article>
+
+  <h2>Observations et recommandations</h2>
+  <p class="carte" *ngFor="let o of d.observations"><span class="etat">{{ o.type }}</span> {{ o.contenu }}</p>
+
+  <ng-container *ngIf="!etudiant">
+    <form class="carte grille" (ngSubmit)="planifier()">
+      <h2 class="large">Planifier une réunion</h2>
+      <input type="datetime-local" name="dateHeure" aria-label="Date et heure" [(ngModel)]="suivi.dateHeure" required>
+      <select name="mode" aria-label="Mode" [(ngModel)]="suivi.mode" required>
+        <option value="PRESENTIEL">Présentiel</option><option value="EN_LIGNE">En ligne</option>
+      </select>
+      <input name="ordreDuJour" [(ngModel)]="suivi.ordreDuJour" placeholder="Ordre du jour" required>
+      <button class="btn">Planifier</button>
+    </form>
+    <form class="carte grille" (ngSubmit)="observer()">
+      <h2 class="large">Ajouter une observation</h2>
+      <select name="suiviId" aria-label="Réunion" [(ngModel)]="observation.suiviId" required>
+        <ng-container *ngFor="let s of d.suivis">
+          <option *ngIf="s.statut !== 'ANNULE'" [value]="s.id">Réunion du {{ s.dateHeure | date:'dd/MM HH:mm' }}</option>
+        </ng-container>
+      </select>
+      <select name="type" aria-label="Type" [(ngModel)]="observation.type" required>
+        <option value="OBSERVATION">Observation</option><option value="RECOMMANDATION">Recommandation</option>
+      </select>
+      <textarea class="large" name="contenu" aria-label="Contenu" placeholder="Votre texte" [(ngModel)]="observation.contenu" required></textarea>
+      <button class="btn">Ajouter</button>
+    </form>
+  </ng-container>
+</ng-container>
