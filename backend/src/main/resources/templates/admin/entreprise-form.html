@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Ajouter une entreprise</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: navbar('entreprises')}"></header>
+<main class="page page-admin">
+    <h1>Ajouter une entreprise</h1>
+    <form class="carte formulaire-etudiant" th:action="@{/admin/entreprises/ajouter}" th:object="${entrepriseForm}" method="post">
+        <div class="erreurs-formulaire" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+        <section class="groupe-champs">
+            <label class="champ-form">Raison sociale <input th:field="*{raisonSociale}" required><small class="erreur-champ" th:errors="*{raisonSociale}"></small></label>
+            <label class="champ-form">Ville <input th:field="*{ville}" required><small class="erreur-champ" th:errors="*{ville}"></small></label>
+            <label class="champ-form">Secteur d'activité <input th:field="*{secteurActivite}" required><small class="erreur-champ" th:errors="*{secteurActivite}"></small></label>
+            <label class="champ-form">Adresse <input th:field="*{adresse}" required><small class="erreur-champ" th:errors="*{adresse}"></small></label>
+            <label class="champ-form">E-mail <input th:field="*{email}" type="email" required><small class="erreur-champ" th:errors="*{email}"></small></label>
+            <label class="champ-form">Téléphone <input th:field="*{telephone}" required><small class="erreur-champ" th:errors="*{telephone}"></small></label>
+        </section>
+        <footer class="actions-formulaire">
+            <a class="lien-retour" th:href="@{/admin/entreprises}">Annuler</a>
+            <button class="bouton">Enregistrer</button>
+        </footer>
+    </form>
+</main>
+</body>
+</html>

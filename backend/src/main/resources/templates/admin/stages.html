@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>StageHub - Stages</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: navbar('stages')}"></header>
+<main class="page page-admin">
+    <header class="entete-page">
+        <div>
+            <p class="sur-titre">Administration</p>
+            <h1>Stages</h1>
+            <p class="description-page">Consultez les stages et gérez leurs informations.</p>
+        </div>
+        <a class="bouton" th:href="@{/admin/stages/ajouter}"><span aria-hidden="true">+</span> Ajouter un stage</a>
+    </header>
+    <div class="cadre-tableau"><div class="defilement">
+        <table class="table-etudiants">
+            <thead><tr><th>Sujet</th><th>Étudiant</th><th>Entreprise</th><th>Statut</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${stages}">
+                <td th:text="${s.sujet}"></td>
+                <td th:text="|${s.etudiant.nom} ${s.etudiant.prenom}|"></td>
+                <td th:text="${s.entreprise.raisonSociale}"></td>
+                <td th:text="${s.statut}"></td>
+                <td><a class="lien-retour" th:href="@{/admin/stages/{id}(id=${s.id})}">Détails</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(stages)}"><td class="tableau-vide" colspan="5">Aucun stage.</td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>StageHub - Mes étudiants</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: enseignant}"></header>
+<main class="page page-admin">
+    <header class="entete-page entete-enseignant">
+        <div>
+            <p class="sur-titre">Espace enseignant</p>
+            <h1>Mes étudiants</h1>
+            <p class="description-page">Retrouvez les stages que vous encadrez et suivez leur progression.</p>
+        </div>
+        <div class="compteur-stages" th:if="${!#lists.isEmpty(stages)}">
+            <strong th:text="${#lists.size(stages)}">0</strong>
+            <span th:text="${#lists.size(stages) == 1} ? 'stage encadré' : 'stages encadrés'"></span>
+        </div>
+    </header>
+
+    <div class="cadre-tableau">
+        <div class="defilement">
+            <table class="table-etudiants table-enseignant">
+                <thead>
+                <tr><th>Étudiant</th><th>Sujet</th><th>Entreprise</th><th>Statut</th><th aria-label="Actions"></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${stages}">
+                    <td>
+                        <span class="avatar-etudiant" th:text="${#strings.substring(s.etudiant.prenom,0,1) + #strings.substring(s.etudiant.nom,0,1)}"></span>
+                        <span class="nom-etudiant" th:text="|${s.etudiant.nom} ${s.etudiant.prenom}|"></span>
+                    </td>
+                    <td th:text="${s.sujet}"></td>
+                    <td th:text="${s.entreprise.raisonSociale}"></td>
+                    <td>
+                        <span class="badge-statut"
+                              th:classappend="${#strings.equals(s.statut.name(), 'EN_COURS')} ? ' badge-statut-en-cours' :
+                                              (${#strings.equals(s.statut.name(), 'TERMINE')} ? ' badge-statut-termine' :
+                                              (${#strings.equals(s.statut.name(), 'ANNULE')} ? ' badge-statut-annule' : ' badge-statut-planifie'))"
+                              th:text="${s.statut}"></span>
+                    </td>
+                    <td><a class="bouton bouton-compact bouton-suivi" th:href="@{/enseignant/stages/{id}(id=${s.id})}">Suivre <span aria-hidden="true">→</span></a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(stages)}">
+                    <td class="tableau-vide" colspan="5">
+                        <strong>Aucun étudiant affecté</strong>
+                        <span>Les stages qui vous sont attribués apparaîtront ici.</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

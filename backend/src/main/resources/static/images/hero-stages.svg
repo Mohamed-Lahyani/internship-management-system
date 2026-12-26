@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" fill="none">
+  <defs>
+    <linearGradient id="screen" x1="290" y1="125" x2="592" y2="325" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9F4"/>
+      <stop offset="1" stop-color="#F8E8DD"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="140" y1="340" x2="620" y2="404" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9BDA9"/>
+      <stop offset=".52" stop-color="#F3DED0"/>
+      <stop offset="1" stop-color="#CDAF9C"/>
+    </linearGradient>
+  </defs>
+  <path d="M493 30c98-35 204 28 213 128 8 92-42 176-111 211-70 35-170 14-211-55-38-65-10-145 23-204 22-39 49-66 86-80Z" fill="#BD174F"/>
+  <path d="M543 41c-85 44-117 111-125 193-7 67-37 107-91 122-66 18-125-17-144-68-19-52 10-113 47-156 48-54 97-86 162-102 48-12 107-8 151 11Z" fill="#E9CDBC"/>
+  <ellipse cx="357" cy="387" rx="296" ry="24" fill="#D7BBAA" opacity=".48"/>
+  <path d="M72 353h570l-48 42H121l-49-42Z" fill="url(#desk)"/>
+  <path d="m217 344 33-192c2-13 13-22 26-22h299c13 0 23 10 22 23l-16 191H217Z" fill="#352D2B"/>
+  <path d="m236 331 29-175c1-6 6-10 12-10h285c6 0 10 5 9 11l-14 174H236Z" fill="url(#screen)"/>
+  <path d="m211 344 432-1 35 15c5 2 4 9-2 10l-466 13c-10 0-18-8-17-18l1-9c1-5 8-10 17-10Z" fill="#786A62"/>
+  <path d="m250 355 327-1-23 12-313 7 9-18Z" fill="#C7B6AC"/>
+  <path d="M305 218h46m15 0h47m14 0h47" stroke="#BD174F" stroke-linecap="round" stroke-width="5"/>
+  <path d="m347 212 7 6-7 6m101-12 7 6-7 6" stroke="#BD174F" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g fill="#F4D2D4">
+    <circle cx="292" cy="219" r="22"/>
+    <circle cx="381" cy="219" r="22"/>
+    <circle cx="470" cy="219" r="22"/>
+    <circle cx="559" cy="219" r="22"/>
+  </g>
+  <g stroke="#BD174F" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="M286 212h12v14h-12z"/>
+    <path d="M289 216h6m-6 4h6"/>
+    <circle cx="381" cy="217" r="6"/>
+    <path d="m386 222 5 5"/>
+    <circle cx="470" cy="216" r="4"/>
+    <circle cx="462" cy="219" r="3"/>
+    <circle cx="478" cy="219" r="3"/>
+    <path d="M463 229c1-4 4-6 7-6s6 2 7 6m-19 0c0-3 2-5 4-6m16 0c2 1 4 3 4 6"/>
+    <path d="m552 219 5 5 10-11"/>
+  </g>
+  <g fill="#60483C" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">
+    <text x="292" y="258">Candidature</text>
+    <text x="381" y="258">Sélection</text>
+    <text x="470" y="258">Entretien</text>
+    <text x="559" y="258">Décision</text>
+  </g>
+  <path d="M617 105 629 82m9 35 21-17" stroke="#FFF5EE" stroke-linecap="round" stroke-width="5"/>
+  <path d="M110 340c-2-57-5-103-21-143m21 93c-23-26-41-44-66-52m70 82c14-36 27-60 53-78m-47 46c-26-10-45-16-69-15" stroke="#65704D" stroke-linecap="round" stroke-width="7"/>
+  <path d="M48 236c-9-26-29-30-39-28 5 21 19 35 39 28Zm19 3c-1-24 14-38 29-41 0 23-8 37-29 41Zm-39-22c-16-18-16-35-9-47 17 13 22 29 9 47Zm57 58c1-22 17-35 34-36-2 22-14 36-34 36Z" fill="#87906A"/>
+  <path d="M66 334h72l-8 29H74l-8-29Z" fill="#C89475"/>
+  <path d="M74 334c7-8 49-8 56 0" stroke="#E8C2A8" stroke-width="4"/>
+  <path d="M588 334c0-17 14-31 31-31s31 14 31 31v27h-62v-27Z" fill="#F5E7DB"/>
+  <path d="M588 342h62" stroke="#D7BDAE" stroke-width="3"/>
+  <path d="m606 325 13-8 13 8-13 8-13-8Z" fill="#BD174F"/>
+  <path d="M612 329v8c4 4 10 4 14 0v-8" fill="#BD174F"/>
+  <path d="M476 390h57" stroke="#463A34" stroke-linecap="round" stroke-width="7"/>
+  <path d="M474 389c10 1 17-5 20-15l4-12 21 5-5 14c-4 14-16 22-31 22l-15-1 6-13Z" fill="#493C37"/>
+  <path d="M105 394h70" stroke="#E6C8B6" stroke-linecap="round" stroke-width="4"/>
+</svg>

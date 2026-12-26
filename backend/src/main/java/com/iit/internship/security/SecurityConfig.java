@@ -47,12 +47,14 @@ public class SecurityConfig {
         return http
                 .authorizeHttpRequests(acces -> acces
                         .requestMatchers("/actuator/health", "/css/**", "/js/**", "/images/**").permitAll()
+                        .requestMatchers("/", "/actuator/health", "/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/enseignant/**").hasRole("ENSEIGNANT")
                         .requestMatchers("/etudiant/**").hasRole("ETUDIANT")
                         .anyRequest().authenticated())
-                .formLogin(Customizer.withDefaults())
-                .logout(Customizer.withDefaults())
+                        .formLogin(form -> form
+                        .loginPage("/login").defaultSuccessUrl("/espace", true).permitAll())
+                        .logout(Customizer.withDefaults())
                 .build();
     }
 }

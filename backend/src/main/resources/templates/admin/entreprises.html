@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StageHub - Entreprises</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navbar :: navbar('entreprises')}"></header>
+<main class="page page-admin">
+    <header class="entete-page">
+        <div>
+            <p class="sur-titre">Administration</p>
+            <h1>Entreprises d'accueil</h1>
+            <p class="description-page">Consultez les entreprises partenaires et gérez leurs informations.</p>
+        </div>
+        <a class="bouton" th:href="@{/admin/entreprises/ajouter}"><span aria-hidden="true">+</span> Ajouter une entreprise</a>
+    </header>
+    <div class="cadre-tableau"><div class="defilement">
+        <table class="table-etudiants">
+            <thead><tr><th>Raison sociale</th><th>Ville</th><th>Secteur</th><th>Contact</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="e : ${entreprises}">
+                <td class="matricule-etudiant" th:text="${e.raisonSociale}"></td>
+                <td th:text="${e.ville}"></td>
+                <td th:text="${e.secteurActivite}"></td>
+                <td th:text="|${e.email} - ${e.telephone}|"></td>
+                <td>
+                    <div class="actions-entreprise">
+                        <a class="bouton bouton-compact bouton-etat-actif" th:href="@{/admin/entreprises/{id}/modifier(id=${e.id})}">Modifier</a>
+                        <form class="form-etat" th:action="@{/admin/entreprises/{id}/etat(id=${e.id})}" method="post">
+                            <input type="hidden" name="actif" th:value="${!e.actif}">
+                            <button class="bouton bouton-compact" th:classappend="${e.actif} ? 'bouton-etat-actif' : 'bouton-etat-inactif'"
+                                    th:text="${e.actif} ? 'Désactiver' : 'Réactiver'"></button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(entreprises)}"><td class="tableau-vide" colspan="5">Aucune entreprise.</td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</main>
+</body>
+</html>
