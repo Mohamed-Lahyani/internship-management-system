@@ -1,30 +1,48 @@
+<p><a routerLink="/mes-stages">← {{ etudiant ? 'Mon stage' : 'Mes étudiants' }}</a></p>
+
+<div class="alerte-erreur" *ngIf="erreur">{{ erreur }}</div>
+<div class="carte" *ngIf="chargement && !erreur">Chargement du suivi de stage...</div>
+
 <ng-container *ngIf="d">
-  <p><a routerLink="/mes-stages">← {{ etudiant ? 'Mon stage' : 'Mes étudiants' }}</a></p>
   <div class="carte hero">
     <p class="sur">Suivi du stage</p>
     <h1>{{ d.stage.sujet }}</h1>
-    <div class="tete"><span><b>{{ d.stage.etudiant }}</b> chez {{ d.stage.entreprise }}. Encadrant : {{ d.stage.encadrant || 'aucun' }}</span>
-      <span class="etat" [ngClass]="d.stage.statut">{{ d.stage.statut }}</span></div>
+    <div class="tete">
+      <span>
+        <b>{{ d.stage.etudiant }}</b> chez {{ d.stage.entreprise }}.
+        Encadrant : {{ d.stage.encadrant || 'aucun' }}
+      </span>
+      <span class="etat" [ngClass]="d.stage.statut">{{ d.stage.statut }}</span>
+    </div>
     <p class="gris">{{ d.stage.description }}</p>
   </div>
 
   <ol class="etapes">
-    <li *ngFor="let e of etapes" [class]="etat(e)"><b>{{ e }}</b><small>{{ etat(e) }}</small></li>
+    <li *ngFor="let e of etapes" [class]="etat(e)">
+      <b>{{ e }}</b>
+      <small>{{ etat(e) }}</small>
+    </li>
   </ol>
 
   <h2>Avancement</h2>
   <article class="carte" *ngFor="let p of d.progressions">
-    <p><b>{{ p.etape }}</b> ({{ p.pourcentage }} %) <span class="etat" [ngClass]="p.statut">{{ p.statut }}</span></p>
+    <p>
+      <b>{{ p.etape }}</b> ({{ p.pourcentage }} %)
+      <span class="etat" [ngClass]="p.statut">{{ p.statut }}</span>
+    </p>
     <p>{{ p.description }}</p>
     <p *ngIf="p.commentaire">Encadrant : {{ p.commentaire }}</p>
     <ng-container *ngFor="let l of d.livrables">
-      <p *ngIf="l.progressionId === p.id"><a [href]="l.url" target="_blank" rel="noopener">{{ l.nom }}</a> ({{ l.type }})</p>
+      <p *ngIf="l.progressionId === p.id">
+        <a [href]="l.url" target="_blank" rel="noopener">{{ l.nom }}</a> ({{ l.type }})
+      </p>
     </ng-container>
     <ng-container *ngIf="!etudiant && p.statut === 'EN_ATTENTE_VALIDATION'">
-      <button class="btn contour petit" (click)="decider(p.id, 'valider')">Valider</button>
-      <button class="btn contour petit" (click)="decider(p.id, 'refuser')">Refuser</button>
+      <button class="btn contour petit" type="button" [disabled]="actionEnCours" (click)="decider(p.id, 'valider')">Valider</button>
+      <button class="btn contour petit" type="button" [disabled]="actionEnCours" (click)="decider(p.id, 'refuser')">Refuser</button>
     </ng-container>
   </article>
+  <p class="carte gris" *ngIf="!d.progressions.length">Aucune progression déclarée pour le moment.</p>
 
   <ng-container *ngIf="etudiant">
     <form class="carte grille" (ngSubmit)="declarer()">
@@ -34,8 +52,9 @@
       </select>
       <input type="number" min="0" max="100" name="pourcentage" [(ngModel)]="progression.pourcentage" placeholder="Pourcentage" required>
       <textarea class="large" name="description" [(ngModel)]="progression.description" placeholder="Travail réalisé" required></textarea>
-      <button class="btn">Déclarer</button>
+      <button class="btn" type="submit" [disabled]="actionEnCours">Déclarer</button>
     </form>
+
     <form class="carte grille" (ngSubmit)="deposer()" *ngIf="enAttente.length">
       <h2 class="large">Déposer un livrable</h2>
       <select name="progressionId" aria-label="Étape du livrable" [(ngModel)]="livrable.progressionId" required>
@@ -43,37 +62,49 @@
       </select>
       <input name="nom" [(ngModel)]="livrable.nom" placeholder="Nom" required>
       <select name="type" aria-label="Type" [(ngModel)]="livrable.type" required>
-        <option>RAPPORT</option><option>CODE_SOURCE</option><option>PRESENTATION</option><option>AUTRE</option>
+        <option>RAPPORT</option>
+        <option>CODE_SOURCE</option>
+        <option>PRESENTATION</option>
+        <option>AUTRE</option>
       </select>
       <input type="url" name="url" [(ngModel)]="livrable.url" placeholder="https://..." required>
-      <button class="btn">Déposer</button>
+      <button class="btn" type="submit" [disabled]="actionEnCours">Déposer</button>
     </form>
   </ng-container>
 
   <h2>Réunions de suivi</h2>
   <article class="carte" *ngFor="let s of d.suivis">
-    <p><b>{{ s.dateHeure | date:'dd/MM/yyyy HH:mm' }}</b> ({{ s.mode }}) <span class="etat" [ngClass]="s.statut">{{ s.statut }}</span></p>
+    <p>
+      <b>{{ s.dateHeure | date:'dd/MM/yyyy HH:mm' }}</b> ({{ s.mode }})
+      <span class="etat" [ngClass]="s.statut">{{ s.statut }}</span>
+    </p>
     <p>{{ s.ordreDuJour }}</p>
     <p *ngIf="s.compteRendu">Compte rendu : {{ s.compteRendu }}</p>
     <ng-container *ngIf="!etudiant && s.statut === 'PLANIFIE'">
-      <button class="btn contour petit" (click)="realiser(s.id)">Saisir le compte rendu</button>
-      <button class="btn contour petit" (click)="faire(api.annulerSuivi(id, s.id))">Annuler la réunion</button>
+      <button class="btn contour petit" type="button" [disabled]="actionEnCours" (click)="realiser(s.id)">Saisir le compte rendu</button>
+      <button class="btn contour petit" type="button" [disabled]="actionEnCours" (click)="faire(api.annulerSuivi(id, s.id))">Annuler la réunion</button>
     </ng-container>
   </article>
+  <p class="carte gris" *ngIf="!d.suivis.length">Aucune réunion planifiée.</p>
 
   <h2>Observations et recommandations</h2>
-  <p class="carte" *ngFor="let o of d.observations"><span class="etat">{{ o.type }}</span> {{ o.contenu }}</p>
+  <p class="carte" *ngFor="let o of d.observations">
+    <span class="etat">{{ o.type }}</span> {{ o.contenu }}
+  </p>
+  <p class="carte gris" *ngIf="!d.observations.length">Aucune observation enregistrée.</p>
 
   <ng-container *ngIf="!etudiant">
     <form class="carte grille" (ngSubmit)="planifier()">
       <h2 class="large">Planifier une réunion</h2>
       <input type="datetime-local" name="dateHeure" aria-label="Date et heure" [(ngModel)]="suivi.dateHeure" required>
       <select name="mode" aria-label="Mode" [(ngModel)]="suivi.mode" required>
-        <option value="PRESENTIEL">Présentiel</option><option value="EN_LIGNE">En ligne</option>
+        <option value="PRESENTIEL">Présentiel</option>
+        <option value="EN_LIGNE">En ligne</option>
       </select>
       <input name="ordreDuJour" [(ngModel)]="suivi.ordreDuJour" placeholder="Ordre du jour" required>
-      <button class="btn">Planifier</button>
+      <button class="btn" type="submit" [disabled]="actionEnCours">Planifier</button>
     </form>
+
     <form class="carte grille" (ngSubmit)="observer()">
       <h2 class="large">Ajouter une observation</h2>
       <select name="suiviId" aria-label="Réunion" [(ngModel)]="observation.suiviId" required>
@@ -82,10 +113,38 @@
         </ng-container>
       </select>
       <select name="type" aria-label="Type" [(ngModel)]="observation.type" required>
-        <option value="OBSERVATION">Observation</option><option value="RECOMMANDATION">Recommandation</option>
+        <option value="OBSERVATION">Observation</option>
+        <option value="RECOMMANDATION">Recommandation</option>
       </select>
       <textarea class="large" name="contenu" aria-label="Contenu" placeholder="Votre texte" [(ngModel)]="observation.contenu" required></textarea>
-      <button class="btn">Ajouter</button>
+      <button class="btn" type="submit" [disabled]="actionEnCours">Ajouter</button>
     </form>
   </ng-container>
 </ng-container>
+
+<div class="modal-fond" *ngIf="modalAction" (click)="fermerModal()">
+  <div class="modal-boite" (click)="$event.stopPropagation()">
+    <div class="modal-entete">
+      <h2>{{ modalAction.titre }}</h2>
+      <button class="modal-fermer" type="button" (click)="fermerModal()" aria-label="Fermer">×</button>
+    </div>
+
+    <div class="alerte-erreur" *ngIf="erreurModal">{{ erreurModal }}</div>
+
+    <form (ngSubmit)="confirmerModal()">
+      <label>
+        {{ modalAction.label }}
+        <textarea
+          name="modalTexte"
+          [(ngModel)]="modalAction.texte"
+          maxlength="300"
+          [required]="modalAction.obligatoire"
+        ></textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="btn contour" type="button" (click)="fermerModal()">Annuler</button>
+        <button class="btn" type="submit" [disabled]="actionEnCours">Confirmer</button>
+      </div>
+    </form>
+  </div>
+</div>
