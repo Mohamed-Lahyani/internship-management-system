@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiService, reussi } from './api.service';
 import { Entreprise, Stage, Utilisateur } from './modeles';
+import { LibellePipe } from './libelle.pipe';
 
 interface FormulaireStage {
   etudiantId?: string;
@@ -17,7 +18,7 @@ interface FormulaireStage {
 
 @Component({
   standalone: true,
-  imports: [NgClass, NgFor, NgIf, FormsModule, RouterLink],
+  imports: [NgClass, NgFor, NgIf, FormsModule, RouterLink, LibellePipe],
   styles: [`
     .alerte-erreur {
       margin-bottom: 1rem;
@@ -102,7 +103,7 @@ interface FormulaireStage {
           <td class="code">{{ s.sujet }}</td>
           <td>{{ s.etudiant }}</td>
           <td>{{ s.entreprise }}</td>
-          <td><span class="etat" [ngClass]="s.statut">{{ s.statut }}</span></td>
+          <td><span class="etat" [ngClass]="s.statut">{{ s.statut | libelle }}</span></td>
           <td><a class="btn contour petit" [routerLink]="['/admin/stages', s.id]">Détail</a></td>
         </tr>
         <tr *ngIf="stages.length === 0">

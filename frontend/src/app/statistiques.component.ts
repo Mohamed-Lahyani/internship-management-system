@@ -3,6 +3,7 @@ import { DecimalPipe, NgFor, NgIf } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import { ApiService } from './api.service';
 import { Statistiques } from './modeles';
+import { LibellePipe } from './libelle.pipe';
 
 interface LigneStat {
   libelle: string;
@@ -19,7 +20,7 @@ interface SegmentDonut {
 
 @Component({
   standalone: true,
-  imports: [DecimalPipe, NgFor, NgIf],
+  imports: [DecimalPipe, NgFor, NgIf, LibellePipe],
   styles: [`
     .statut { border-top: 4px solid var(--fonce); margin: 0; }
     .statut b { display: block; font-size: 2rem; color: var(--fonce); }
@@ -114,7 +115,7 @@ interface SegmentDonut {
       <h2>Stages par statut</h2>
       <div class="grille">
         <div class="carte statut" *ngFor="let s of statuts; trackBy: parStatut">
-          {{ s }}
+          {{ s | libelle }}
           <b>{{ (stats.stagesParStatut && stats.stagesParStatut[s]) || 0 }}</b>
         </div>
       </div>
@@ -147,7 +148,7 @@ interface SegmentDonut {
             <div class="legende">
               <div class="legende-ligne" *ngFor="let seg of segmentsDonut; trackBy: parSegment">
                 <span class="puce" [style.background]="seg.couleur"></span>
-                <span>{{ seg.statut }} : <strong>{{ seg.nombre }}</strong></span>
+                <span>{{ seg.statut | libelle }} : <strong>{{ seg.nombre }}</strong></span>
               </div>
             </div>
           </div>

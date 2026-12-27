@@ -14,7 +14,7 @@ import { Session } from './securite';
     .logo { font-size: 1.4rem; font-weight: 800; color: var(--encre); text-decoration: none; }
     .logo span { color: var(--vert); }
     nav { display: flex; gap: 6px; flex-wrap: wrap; }
-    nav a { padding: 8px 16px; border-radius: 99px; text-decoration: none; color: var(--encre); font-weight: 600; font-size: .9rem; }
+    nav a { padding: 8px 12px; border-radius: 99px; text-decoration: none; color: var(--encre); font-weight: 600; font-size: .9rem; }
     nav a.actif { background: var(--fonce); color: #fff; }
   `],
   template: `
@@ -28,10 +28,10 @@ import { Session } from './securite';
         </ng-container>
         <ng-container *ngIf="session.moi?.role === 'ADMIN'">
           <a routerLink="/admin/statistiques" routerLinkActive="actif">Statistiques</a>
-          <a routerLink="/admin/etudiants" routerLinkActive="actif">Gestion des étudiants</a>
-          <a routerLink="/admin/enseignants" routerLinkActive="actif">Gestion des enseignants</a>
-          <a routerLink="/admin/entreprises" routerLinkActive="actif">Gestion des entreprises</a>
-          <a routerLink="/admin/stages" routerLinkActive="actif">Gestion des stages</a>
+          <a routerLink="/admin/etudiants" routerLinkActive="actif">Étudiants</a>
+          <a routerLink="/admin/enseignants" routerLinkActive="actif">Enseignants</a>
+          <a routerLink="/admin/entreprises" routerLinkActive="actif">Entreprises</a>
+          <a routerLink="/admin/stages" routerLinkActive="actif">Stages</a>
         </ng-container>
       </nav>
       <button class="btn contour" *ngIf="session.moi; else entrer" (click)="quitter()">Déconnexion</button>

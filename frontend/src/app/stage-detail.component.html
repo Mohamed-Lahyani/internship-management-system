@@ -12,35 +12,35 @@
         <b>{{ d.stage.etudiant }}</b> chez {{ d.stage.entreprise }}.
         Encadrant : {{ d.stage.encadrant || 'aucun' }}
       </span>
-      <span class="etat" [ngClass]="d.stage.statut">{{ d.stage.statut }}</span>
+      <span class="etat" [ngClass]="d.stage.statut">{{ d.stage.statut | libelle }}</span>
     </div>
     <p class="gris">{{ d.stage.description }}</p>
   </div>
 
   <ol class="etapes">
     <li *ngFor="let e of etapes" [class]="etat(e)">
-      <b>{{ e }}</b>
-      <small>{{ etat(e) }}</small>
+      <b>{{ e | libelle }}</b>
+      <small>{{ etat(e) | libelle }}</small>
     </li>
   </ol>
 
   <h2>Avancement</h2>
   <article class="carte" *ngFor="let p of d.progressions">
     <p>
-      <b>{{ p.etape }}</b> ({{ p.pourcentage }} %)
-      <span class="etat" [ngClass]="p.statut">{{ p.statut }}</span>
+      <b>{{ p.etape | libelle }}</b> ({{ p.pourcentage }} %)
+      <span class="etat" [ngClass]="p.statut">{{ p.statut | libelle }}</span>
     </p>
     <p>{{ p.description }}</p>
     <p *ngIf="p.commentaire">Encadrant : {{ p.commentaire }}</p>
     <ng-container *ngFor="let l of d.livrables">
       <p *ngIf="l.progressionId === p.id">
-        <a [href]="l.url" target="_blank" rel="noopener">{{ l.nom }}</a> ({{ l.type }})
+        <a [href]="l.url" target="_blank" rel="noopener">{{ l.nom }}</a> ({{ l.type | libelle }})
       </p>
     </ng-container>
-    <ng-container *ngIf="!etudiant && p.statut === 'EN_ATTENTE_VALIDATION'">
+    <div class="actions" *ngIf="!etudiant && p.statut === 'EN_ATTENTE_VALIDATION'">
       <button class="btn contour petit" type="button" [disabled]="actionEnCours" (click)="decider(p.id, 'valider')">Valider</button>
       <button class="btn contour petit" type="button" [disabled]="actionEnCours" (click)="decider(p.id, 'refuser')">Refuser</button>
-    </ng-container>
+    </div>
   </article>
   <p class="carte gris" *ngIf="!d.progressions.length">Aucune progression déclarée pour le moment.</p>
 
@@ -48,7 +48,7 @@
     <form class="carte grille" (ngSubmit)="declarer()">
       <h2 class="large">Déclarer mon avancement</h2>
       <select name="etape" aria-label="Étape" [(ngModel)]="progression.etape" required>
-        <option *ngFor="let e of etapes" [value]="e">{{ e }}</option>
+        <option *ngFor="let e of etapes" [value]="e">{{ e | libelle }}</option>
       </select>
       <input type="number" min="0" max="100" name="pourcentage" [(ngModel)]="progression.pourcentage" placeholder="Pourcentage" required>
       <textarea class="large" name="description" [(ngModel)]="progression.description" placeholder="Travail réalisé" required></textarea>
@@ -58,14 +58,14 @@
     <form class="carte grille" (ngSubmit)="deposer()" *ngIf="enAttente.length">
       <h2 class="large">Déposer un livrable</h2>
       <select name="progressionId" aria-label="Étape du livrable" [(ngModel)]="livrable.progressionId" required>
-        <option *ngFor="let p of enAttente" [value]="p.id">{{ p.etape }}</option>
+        <option *ngFor="let p of enAttente" [value]="p.id">{{ p.etape | libelle }}</option>
       </select>
       <input name="nom" [(ngModel)]="livrable.nom" placeholder="Nom" required>
       <select name="type" aria-label="Type" [(ngModel)]="livrable.type" required>
-        <option>RAPPORT</option>
-        <option>CODE_SOURCE</option>
-        <option>PRESENTATION</option>
-        <option>AUTRE</option>
+        <option value="RAPPORT">Rapport</option>
+        <option value="CODE_SOURCE">Code source</option>
+        <option value="PRESENTATION">Présentation</option>
+        <option value="AUTRE">Autre</option>
       </select>
       <input type="url" name="url" [(ngModel)]="livrable.url" placeholder="https://..." required>
       <button class="btn" type="submit" [disabled]="actionEnCours">Déposer</button>
@@ -75,21 +75,21 @@
   <h2>Réunions de suivi</h2>
   <article class="carte" *ngFor="let s of d.suivis">
     <p>
-      <b>{{ s.dateHeure | date:'dd/MM/yyyy HH:mm' }}</b> ({{ s.mode }})
-      <span class="etat" [ngClass]="s.statut">{{ s.statut }}</span>
+      <b>{{ s.dateHeure | date:'dd/MM/yyyy HH:mm' }}</b> ({{ s.mode | libelle }})
+      <span class="etat" [ngClass]="s.statut">{{ s.statut | libelle:true }}</span>
     </p>
     <p>{{ s.ordreDuJour }}</p>
     <p *ngIf="s.compteRendu">Compte rendu : {{ s.compteRendu }}</p>
-    <ng-container *ngIf="!etudiant && s.statut === 'PLANIFIE'">
+    <div class="actions" *ngIf="!etudiant && s.statut === 'PLANIFIE'">
       <button class="btn contour petit" type="button" [disabled]="actionEnCours" (click)="realiser(s.id)">Saisir le compte rendu</button>
       <button class="btn contour petit" type="button" [disabled]="actionEnCours" (click)="faire(api.annulerSuivi(id, s.id))">Annuler la réunion</button>
-    </ng-container>
+    </div>
   </article>
   <p class="carte gris" *ngIf="!d.suivis.length">Aucune réunion planifiée.</p>
 
   <h2>Observations et recommandations</h2>
   <p class="carte" *ngFor="let o of d.observations">
-    <span class="etat">{{ o.type }}</span> {{ o.contenu }}
+    <span class="etat">{{ o.type | libelle }}</span> {{ o.contenu }}
   </p>
   <p class="carte gris" *ngIf="!d.observations.length">Aucune observation enregistrée.</p>
 
