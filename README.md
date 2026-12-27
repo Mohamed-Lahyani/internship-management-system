@@ -42,10 +42,10 @@ Institut International de Technologie (IIT), Sfax, année universitaire 2026/202
 | Services métier, entités JPA, repositories, migrations | Mohamed Lahyani | Réalisé |
 | Docker et tests de persistance | Mohamed Lahyani | Réalisé |
 | Socle de sécurité (connexion et rôles) | Mohamed Lahyani | Réalisé |
-| Pages Thymeleaf et contrôleurs MVC (SSR) | Farah | À venir |
-| Contrôleurs REST, DTO et interface Angular (CSR) | Emna | À venir |
+| Pages Thymeleaf et contrôleurs MVC (SSR) | Farah | Réalisé |
+| Contrôleurs REST, DTO et interface Angular (CSR) | Emna | Réalisé |
 
-Les fonctionnalités ci-dessus existent dans la couche service. Elles seront accessibles à l'écran quand les deux interfaces seront développées.
+Les fonctionnalités ci-dessus sont disponibles dans les deux interfaces.
 
 ## Technologies
 
@@ -55,7 +55,7 @@ Les fonctionnalités ci-dessus existent dans la couche service. Elles seront acc
 | Framework | Spring Boot 4.2.0 (Spring MVC, Spring Data JPA, Spring Security, Bean Validation) |
 | Base de données | PostgreSQL 17, migrations avec Flyway |
 | Interface SSR | Thymeleaf |
-| Interface CSR | Angular 16 (à venir, nécessite Node.js 18) |
+| Interface CSR | Angular 22, servi par nginx dans Docker |
 | Tests | JUnit, Testcontainers |
 | Construction | Maven, avec le wrapper fourni (`mvnw.cmd`) |
 | Consultation de la base | pgAdmin 4 |
@@ -68,7 +68,7 @@ Le backend est un monolithe organisé en couches. Il a deux points d'entrée sé
 ```text
        SSR (Farah)                      CSR (Emna)
 
-       Navigateur                       Angular 16
+       Navigateur                       Angular 22
            |                                |
            | formulaires, pages HTML        | requêtes HTTP, JSON
            v                                v
@@ -95,11 +95,10 @@ Les contrôleurs MVC et les contrôleurs REST sont des classes différentes, dan
 | Réponse | Le nom d'une vue Thymeleaf, transformée en HTML par le serveur | Un DTO, converti en JSON |
 | Affichage | Fait par le serveur | Fait par Angular dans le navigateur |
 | Adresses | `/admin`, `/enseignant`, `/etudiant` | `/api/...` |
-| Paquetage prévu | `controller.mvc` | `controller.rest`, avec les DTO dans `dto` |
+| Paquetage | `controller.mvc` | `controller.rest`, avec les DTO dans `dto` |
 | Responsable | Farah | Emna |
-| État | À venir | À venir |
 
-Paquetages déjà réalisés :
+Autres paquetages :
 
 | Paquetage (`com.iit.internship`) | Rôle |
 |---|---|
@@ -109,7 +108,7 @@ Paquetages déjà réalisés :
 | `service.validation` | Règles à respecter pour valider une étape |
 | `security` | Connexion et droits d'accès par rôle |
 | `config` | Horloge, encodage des mots de passe, premier administrateur |
-| `exception` | Erreurs métier |
+| `exception` | Erreurs métier, traduites en messages à l'écran (MVC) ou en codes HTTP (REST) |
 
 ### Choix de conception
 
@@ -122,7 +121,9 @@ Paquetages déjà réalisés :
 ```text
 internship-management-system/
 ├── backend/          application Spring Boot et son Dockerfile
-├── compose.yml       PostgreSQL, backend et pgAdmin
+├── frontend/         application Angular et son Dockerfile
+├── database/         données de démonstration
+├── compose.yml       PostgreSQL, backend, Angular et pgAdmin
 ├── .env.example      modèle de configuration
 └── README.md
 ```
@@ -136,6 +137,7 @@ Les commandes sont écrites pour **Windows CMD**.
 - Git
 - Docker Desktop, démarré
 - JDK 21, avec `JAVA_HOME` qui pointe vers lui (inutile si vous lancez tout avec Docker)
+- Node.js 24.15 ou plus récent (inutile si vous lancez tout avec Docker)
 
 Il n'est pas nécessaire d'installer Maven ni PostgreSQL.
 
@@ -164,22 +166,23 @@ notepad .env
 | `PGADMIN_EMAIL` | Email de connexion à pgAdmin | `admin@iit.tn` |
 | `PGADMIN_PASSWORD` | Son mot de passe, 6 caractères au minimum | à changer |
 | `PGADMIN_PORT` | Port de pgAdmin sur votre poste | `5050` |
+| `FRONTEND_PORT` | Port d'Angular sur votre poste | `4200` |
 
-Les trois variables `PGADMIN_*` sont facultatives. Sans elles, pgAdmin utilise `admin@iit.tn`, le mot de passe de la base et le port 5050.
+Les trois variables `PGADMIN_*` sont facultatives. Sans elles, pgAdmin utilise `admin@iit.tn`, le mot de passe de la base et le port 5050. `FRONTEND_PORT` est aussi facultative : sans elle, Angular utilise le port 4200.
 
 Changez les trois mots de passe **avant** le premier démarrage. Le fichier `.env` contient des secrets : il est ignoré par Git et ne doit jamais être commité.
 
 ### 3. Lancer l'application
 
-**Option A : tout avec Docker.** Une seule commande lance la base, le backend et pgAdmin.
+**Option A : tout avec Docker.** Une seule commande lance la base, le backend, Angular et pgAdmin.
 
 ```bat
 docker compose up -d
 ```
 
-L'image du backend est reconstruite à chaque lancement, donc vos modifications du code sont prises en compte. Le premier lancement prend quelques minutes.
+Les images du backend et d'Angular sont reconstruites à chaque lancement, donc vos modifications du code sont prises en compte. Le premier lancement prend quelques minutes.
 
-**Option B : la base et pgAdmin dans Docker, le backend avec Maven.** C'est le plus pratique pour développer.
+**Option B : la base et pgAdmin dans Docker, le backend avec Maven et Angular avec Node.js.** C'est le plus pratique pour développer.
 
 ```bat
 docker compose up -d --wait postgres pgadmin
@@ -187,7 +190,15 @@ cd backend
 mvnw.cmd spring-boot:run
 ```
 
-Les deux options utilisent le port 8080 : n'en lancez qu'une à la fois. Pour passer de A à B, arrêtez d'abord le backend de Docker avec `docker compose stop backend`.
+Puis, dans une deuxième fenêtre, à la racine du projet :
+
+```bat
+cd frontend
+npm ci
+npm start
+```
+
+Les deux options utilisent les ports 8080 et 4200 : n'en lancez qu'une à la fois. Pour passer de A à B, arrêtez d'abord les conteneurs concernés avec `docker compose stop frontend backend`.
 
 ### 4. Vérifier
 
@@ -200,12 +211,23 @@ Les services doivent être `healthy`, ce qui peut prendre une minute.
 | Adresse | Contenu |
 |---|---|
 | <http://localhost:8080/actuator/health> | État du backend, `UP` attendu |
-| <http://localhost:8080/login> | Connexion à l'application |
+| <http://localhost:8080> | Interface SSR (Thymeleaf) |
+| <http://localhost:4200> | Interface CSR (Angular) |
 | <http://localhost:5050> | pgAdmin |
 
-### 5. Arrêter
+### 5. Remplir la base (facultatif)
 
-Avec l'option B, arrêtez d'abord le backend avec `Ctrl+C`. Puis, à la racine du projet :
+Le script `database/donnees-demo.sql` ajoute des comptes, des entreprises, des stages et leur suivi. À la racine du projet, quand les services sont `healthy` :
+
+```bat
+docker exec -i ims-postgres sh -c "psql -q -U $POSTGRES_USER -d $POSTGRES_DB" < database\donnees-demo.sql
+```
+
+Le mot de passe des comptes de démonstration est écrit au début du script. Vous pouvez le relancer sans créer de doublons. Ne l'utilisez pas sur une vraie base.
+
+### 6. Arrêter
+
+Avec l'option B, arrêtez d'abord le backend et Angular avec `Ctrl+C`. Puis, à la racine du projet :
 
 ```bat
 docker compose down
@@ -215,9 +237,9 @@ Les données de la base sont conservées dans le volume Docker `ims-pgdata`, et 
 
 ## Connexion et rôles
 
-Au démarrage, si la base ne contient aucun administrateur, l'application en crée un avec `ADMIN_EMAIL` et `ADMIN_PASSWORD`. La page de connexion est <http://localhost:8080/login>.
+Au démarrage, si la base ne contient aucun administrateur, l'application en crée un avec `ADMIN_EMAIL` et `ADMIN_PASSWORD`. Le même compte fonctionne dans les deux interfaces : <http://localhost:8080/login> et <http://localhost:4200/connexion>. L'administrateur crée ensuite les comptes des enseignants et des étudiants.
 
-Tant que les pages ne sont pas développées, une erreur 404 après la connexion est normale.
+Dans un même navigateur, les deux interfaces partagent la session. Pour utiliser deux comptes en même temps, ouvrez une fenêtre de navigation privée.
 
 | Rôle | Pages | API |
 |---|---|---|
@@ -278,6 +300,7 @@ La dernière commande utilise [GitHub CLI](https://cli.github.com/). Vous pouvez
 | `failed to connect to the docker API` | Démarrez Docker Desktop et attendez que le moteur soit prêt. |
 | Le port 5433 est déjà utilisé | Changez `DB_PORT` dans `.env`, puis relancez. |
 | Le port 5050 est déjà utilisé | Ajoutez `PGADMIN_PORT=5051` dans `.env`, puis relancez. |
+| Le port 4200 est déjà utilisé | Arrêtez `npm start` s'il tourne encore, ou ajoutez `FRONTEND_PORT=4300` dans `.env`, puis relancez. |
 | Le port 8080 est déjà utilisé | Arrêtez l'autre programme, ou l'autre option de lancement. |
 | Maven n'utilise pas Java 21 | Vérifiez avec `mvnw.cmd -v`, puis corrigez `JAVA_HOME`. |
 | Mot de passe de la base refusé après une modification de `.env` | PostgreSQL garde le mot de passe du premier démarrage. Remettez l'ancien, ou recréez la base avec `docker compose down -v`. **Cette commande efface toutes les données.** |

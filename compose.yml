@@ -41,6 +41,23 @@ services:
       start_period: 60s
       retries: 5
 
+  frontend:
+    build: ./frontend
+    pull_policy: build
+    container_name: ims-frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-4200}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+        # Si le backend est recréé, nginx redémarre pour retrouver sa nouvelle adresse.
+        restart: true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
   pgadmin:
     image: dpage/pgadmin4:9.20.0
     container_name: ims-pgadmin
