@@ -5,10 +5,11 @@ import { firstValueFrom } from 'rxjs';
 import { ApiService } from './api.service';
 import { Session } from './securite';
 import { Stage } from './modeles';
+import { LibellePipe } from './libelle.pipe';
 
 @Component({
   standalone: true,
-  imports: [NgClass, NgFor, NgIf, RouterLink],
+  imports: [NgClass, NgFor, NgIf, RouterLink, LibellePipe],
   styles: [`
     .alerte-erreur {
       margin-bottom: 1rem;
@@ -36,7 +37,7 @@ import { Stage } from './modeles';
     <article class="carte" *ngFor="let s of stages; trackBy: parId">
       <div class="tete">
         <p class="sur">Stage</p>
-        <span class="etat" [ngClass]="s.statut">{{ s.statut }}</span>
+        <span class="etat" [ngClass]="s.statut">{{ s.statut | libelle }}</span>
       </div>
       <h2>{{ s.sujet }}</h2>
       <p class="gris">{{ session.moi?.role === 'ETUDIANT' ? s.entreprise : s.etudiant }}</p>

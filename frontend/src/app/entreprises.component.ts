@@ -146,10 +146,12 @@ export interface EditionEntreprisePayload {
           <td>{{ e.ville }}</td>
           <td>{{ e.email }}<br>{{ e.telephone }}</td>
           <td>
-            <button class="btn contour petit" type="button" (click)="ouvrirModification(e)">Modifier</button>
-            <button class="btn contour petit" type="button" (click)="basculer(e)">
-              {{ e.actif ? 'Désactiver' : 'Réactiver' }}
-            </button>
+            <div class="actions">
+              <button class="btn contour petit" type="button" (click)="ouvrirModification(e)">Modifier</button>
+              <button class="btn contour petit" type="button" (click)="basculer(e)">
+                {{ e.actif ? 'Désactiver' : 'Réactiver' }}
+              </button>
+            </div>
           </td>
         </tr>
         <tr *ngIf="liste.length === 0">

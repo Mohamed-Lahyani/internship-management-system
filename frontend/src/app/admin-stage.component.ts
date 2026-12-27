@@ -4,10 +4,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom, Observable } from 'rxjs';
 import { ApiService, reussi } from './api.service';
 import { Stage, Utilisateur } from './modeles';
+import { LibellePipe } from './libelle.pipe';
 
 @Component({
   standalone: true,
-  imports: [NgClass, NgFor, NgIf, RouterLink],
+  imports: [NgClass, NgFor, NgIf, RouterLink, LibellePipe],
   styles: [`
     .alerte-erreur {
       margin-bottom: 1rem;
@@ -23,7 +24,7 @@ import { Stage, Utilisateur } from './modeles';
     }
   `],
   template: `
-    <p><a routerLink="/admin/stages">← Gestion des stages</a></p>
+    <p><a routerLink="/admin/stages">← Stages</a></p>
 
     <div class="alerte-erreur" *ngIf="erreur">{{ erreur }}</div>
 
@@ -38,7 +39,7 @@ import { Stage, Utilisateur } from './modeles';
           Du {{ s.dateDebut }} au {{ s.dateFin }}<br>
           Encadrant : {{ s.encadrant || 'aucun' }}
         </p>
-        <span class="etat" [ngClass]="s.statut">{{ s.statut }}</span>
+        <span class="etat" [ngClass]="s.statut">{{ s.statut | libelle }}</span>
       </div>
 
       <div class="carte grille" *ngIf="s.statut === 'PLANIFIE' || s.statut === 'EN_COURS'">

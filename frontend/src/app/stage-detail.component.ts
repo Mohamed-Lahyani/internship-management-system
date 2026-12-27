@@ -6,6 +6,7 @@ import { firstValueFrom, Observable } from 'rxjs';
 import { ApiService, reussi } from './api.service';
 import { Session } from './securite';
 import { StageDetail } from './modeles';
+import { LibellePipe } from './libelle.pipe';
 
 interface ActionDecisionModal {
   mode: 'decision' | 'realiser';
@@ -19,7 +20,7 @@ interface ActionDecisionModal {
 
 @Component({
   standalone: true,
-  imports: [NgClass, NgFor, NgIf, FormsModule, DatePipe, RouterLink],
+  imports: [NgClass, NgFor, NgIf, FormsModule, DatePipe, RouterLink, LibellePipe],
   styles: [`
     .etapes {
       display: grid;

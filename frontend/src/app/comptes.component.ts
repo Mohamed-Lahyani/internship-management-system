@@ -10,6 +10,7 @@ import { Utilisateur } from './modeles';
   standalone: true,
   imports: [NgFor, NgIf, FormsModule],
   styles: [`
+    td.code { white-space: nowrap; }
     .modal-fond {
       position: fixed;
       inset: 0;
@@ -125,20 +126,20 @@ import { Utilisateur } from './modeles';
           <th>Adresse e-mail</th>
           <th>{{ type === 'etudiants' ? 'Parcours' : 'Grade' }}</th>
           <th>Nom et prénom</th>
-          <th>État du compte</th>
+          <th>Actions</th>
         </tr>
         <tr *ngFor="let u of liste; trackBy: parId" [class.inactif]="!u.actif">
           <td class="code">{{ u.matricule }}</td>
           <td>{{ u.email }}</td>
           <td>{{ u.detail }}</td>
+          <td>{{ u.nom }} {{ u.prenom }}</td>
           <td>
-            {{ u.nom }} {{ u.prenom }}
-            <button class="btn contour petit" type="button" (click)="ouvrirModification(u)">Modifier</button>
-          </td>
-          <td>
-            <button class="btn contour petit" type="button" (click)="basculer(u)">
-              {{ u.actif ? 'Désactiver' : 'Réactiver' }}
-            </button>
+            <div class="actions">
+              <button class="btn contour petit" type="button" (click)="ouvrirModification(u)">Modifier</button>
+              <button class="btn contour petit" type="button" (click)="basculer(u)">
+                {{ u.actif ? 'Désactiver' : 'Réactiver' }}
+              </button>
+            </div>
           </td>
         </tr>
         <tr *ngIf="liste.length === 0">
