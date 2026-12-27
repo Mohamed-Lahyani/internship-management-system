@@ -19,6 +19,7 @@
             <span th:text="${#lists.size(stages) == 1} ? 'stage encadré' : 'stages encadrés'"></span>
         </div>
     </header>
+    <p class="message" th:if="${erreur}" th:text="${erreur}"></p>
 
     <div class="cadre-tableau">
         <div class="defilement">
