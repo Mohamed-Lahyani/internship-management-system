@@ -258,7 +258,7 @@ cd backend
 mvnw.cmd test
 ```
 
-Le projet compte 53 tests. Ils couvrent les entités, la persistance, les services métier et la sécurité.
+Le projet compte 54 tests. Ils couvrent les entités, la persistance, les services métier, la sécurité et un cas des contrôleurs MVC.
 
 ## Base de données
 
