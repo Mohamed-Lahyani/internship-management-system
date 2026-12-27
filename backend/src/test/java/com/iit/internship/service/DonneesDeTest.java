@@ -8,7 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 /** Prépare et supprime les données communes aux tests d'intégration. */
 @TestComponent
-class DonneesDeTest {
+public class DonneesDeTest {
 
     private final ICompteService compteService;
     private final IEntrepriseService entrepriseService;
@@ -25,12 +25,12 @@ class DonneesDeTest {
         this.horloge = horloge;
     }
 
-    UUID enseignant(String matricule, String prenom) {
+    public UUID enseignant(String matricule, String prenom) {
         return compteService.creerEnseignant(new NouvelEnseignant(matricule, "Trabelsi", prenom,
                 prenom + "@iit.tn", "motdepasse", "Maître assistant")).getId();
     }
 
-    UUID stage() {
+    public UUID stage() {
         UUID etudiantId = compteService.creerEtudiant(new NouvelEtudiant(
                 "E001", "Ben Ali", "Sami", "sami@iit.tn", "motdepasse", "3e année", "GLID")).getId();
         UUID entrepriseId = entrepriseService.creer(new NouvelleEntreprise(
@@ -40,7 +40,7 @@ class DonneesDeTest {
                 debut, debut.plusMonths(4), etudiantId, entrepriseId)).getId();
     }
 
-    void vider() {
+    public void vider() {
         jdbcTemplate.execute("TRUNCATE TABLE utilisateur, entreprise CASCADE");
     }
 }
