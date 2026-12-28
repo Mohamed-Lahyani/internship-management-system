@@ -215,17 +215,7 @@ Les services doivent être `healthy`, ce qui peut prendre une minute.
 | <http://localhost:4200> | Interface CSR (Angular) |
 | <http://localhost:5050> | pgAdmin |
 
-### 5. Remplir la base (facultatif)
-
-Le script `database/donnees-demo.sql` ajoute des comptes, des entreprises, des stages et leur suivi. À la racine du projet, quand les services sont `healthy` :
-
-```bat
-docker exec -i ims-postgres sh -c "psql -q -U $POSTGRES_USER -d $POSTGRES_DB" < database\donnees-demo.sql
-```
-
-Le mot de passe des comptes de démonstration est écrit au début du script. Vous pouvez le relancer sans créer de doublons. Ne l'utilisez pas sur une vraie base.
-
-### 6. Arrêter
+### 5. Arrêter
 
 Avec l'option B, arrêtez d'abord le backend et Angular avec `Ctrl+C`. Puis, à la racine du projet :
 
